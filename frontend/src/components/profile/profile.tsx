@@ -78,7 +78,7 @@ export function Profile() {
     const [posts] = useState<Post[]>(mockPosts);
 
     return (
-        <div className="max-w-2xl mx-auto space-y-6">
+        <div className="max-w-2xl mx-auto space-y-8">
             {/* Profile Header */}
             <Card className="glass-effect crypto-border">
                 <CardContent className="p-6">
@@ -128,7 +128,7 @@ export function Profile() {
             </Card>
 
             {/* Posts */}
-            <div className="space-y-4">
+            <div className="space-y-6">
                 <h2 className="text-xl font-semibold text-foreground">Recent Posts</h2>
                 {posts.map((post) => (
                     <Card key={post.id} className="glass-effect crypto-border">

@@ -3,8 +3,8 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { MOCK_STATS, MOCK_ACTIVITIES } from "@/lib/mock-data";
 import {
-    Users,
     MessageSquare,
     Code,
     Zap,
@@ -15,79 +15,9 @@ import {
     ArrowDownRight,
 } from "lucide-react";
 
-const stats = [
-    {
-        title: "Total Users",
-        value: "12,543",
-        change: "+12.5%",
-        changeType: "positive" as const,
-        icon: Users,
-        description: "Active community members",
-    },
-    {
-        title: "AI Interactions",
-        value: "8,432",
-        change: "+23.1%",
-        changeType: "positive" as const,
-        icon: MessageSquare,
-        description: "Chat sessions this month",
-    },
-    {
-        title: "NFTs Minted",
-        value: "3,247",
-        change: "+8.7%",
-        changeType: "positive" as const,
-        icon: Zap,
-        description: "Knowledge tokens created",
-    },
-    {
-        title: "Leaderboard Rank",
-        value: "#42",
-        change: "+5",
-        changeType: "positive" as const,
-        icon: Trophy,
-        description: "Your current ranking",
-    },
-];
+const stats = MOCK_STATS;
 
-const recentActivities = [
-    {
-        id: 1,
-        type: "nft_minted",
-        user: "Alice Johnson",
-        action: "minted an NFT",
-        target: "React Best Practices Guide",
-        time: "2 minutes ago",
-        value: "0.05 ETH",
-    },
-    {
-        id: 2,
-        type: "ai_chat",
-        user: "Bob Smith",
-        action: "completed AI chat session",
-        target: "JavaScript Optimization",
-        time: "5 minutes ago",
-        value: "15 tokens",
-    },
-    {
-        id: 3,
-        type: "code_shared",
-        user: "Carol Davis",
-        action: "shared code repository",
-        target: "Next.js Authentication",
-        time: "12 minutes ago",
-        value: "25 likes",
-    },
-    {
-        id: 4,
-        type: "question_answered",
-        user: "David Wilson",
-        action: "answered question",
-        target: "TypeScript Generics",
-        time: "18 minutes ago",
-        value: "8 upvotes",
-    },
-];
+const recentActivities = MOCK_ACTIVITIES;
 
 const topContributors = [
     {
@@ -118,7 +48,7 @@ const topContributors = [
 
 export function Dashboard() {
     return (
-        <div className="space-y-6">
+        <div className="space-y-8">
             {/* Header */}
             <div className="flex items-center justify-between">
                 <div>
@@ -171,7 +101,7 @@ export function Dashboard() {
                 })}
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
                 {/* Recent Activity */}
                 <Card className="lg:col-span-2 glass-effect crypto-border">
                     <CardHeader>

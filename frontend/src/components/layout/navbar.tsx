@@ -45,7 +45,7 @@ export function Navbar({ onMenuClick }: NavbarProps) {
     const [isWalletModalOpen, setIsWalletModalOpen] = useState(false);
 
     return (
-        <header className="bg-card/50 backdrop-blur-sm border-b border-border sticky top-0 z-30">
+        <header className="bg-card/80 backdrop-blur-md border-b border-border sticky top-0 z-30">
             <div className="px-4 sm:px-6 lg:px-8">
                 <div className="flex items-center justify-between h-16">
                     {/* Left side - Mobile menu and navigation */}
@@ -80,13 +80,13 @@ export function Navbar({ onMenuClick }: NavbarProps) {
                     </div>
 
                     {/* Center - Search */}
-                    <div className="flex-1 max-w-lg mx-2 sm:mx-4">
+                    <div className="flex-1 max-w-lg mx-2 sm:mx-4 hidden md:block">
                         <div className="relative">
                             <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground w-4 h-4" />
                             <input
                                 type="text"
                                 placeholder="Search posts, users, or topics..."
-                                className="w-full pl-10 pr-4 py-2 bg-muted/50 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary text-sm"
+                                className="w-full pl-10 pr-4 py-2 bg-muted/50 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary text-sm transition-all duration-200"
                             />
                         </div>
                     </div>

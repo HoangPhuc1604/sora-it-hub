@@ -11,7 +11,6 @@ import {
     MessageCircle,
     Share,
     MoreHorizontal,
-
     Code,
     FileText,
     Zap,
@@ -161,7 +160,7 @@ export function SocialFeed() {
     };
 
     return (
-        <div className="max-w-4xl mx-auto space-y-6 px-4 sm:px-0">
+        <div className="max-w-4xl mx-auto space-y-8">
             {/* Header */}
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between space-y-4 sm:space-y-0">
                 <div>
@@ -242,7 +241,7 @@ export function SocialFeed() {
             </Card>
 
             {/* Posts Feed */}
-            <div className="space-y-6">
+            <div className="space-y-8">
                 {posts.map((post) => (
                     <Card key={post.id} className="glass-effect crypto-border">
                         <CardHeader>
