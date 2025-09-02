@@ -13,14 +13,12 @@ import {
     Users,
     Wallet,
     Settings,
+    User,
     X,
     ChevronLeft,
     ChevronRight,
     Zap,
-    Code,
-    FileText,
     Trophy,
-    TrendingUp,
 } from "lucide-react";
 
 interface SidebarProps {
@@ -48,27 +46,9 @@ const navigation = [
         badge: "NFT",
     },
     {
-        name: "Code Repository",
-        href: "/code-repo",
-        icon: Code,
-        badge: null,
-    },
-    {
-        name: "Documentation",
-        href: "/docs",
-        icon: FileText,
-        badge: null,
-    },
-    {
         name: "Leaderboard",
         href: "/leaderboard",
         icon: Trophy,
-        badge: null,
-    },
-    {
-        name: "Analytics",
-        href: "/analytics",
-        icon: TrendingUp,
         badge: null,
     },
 ];
@@ -80,9 +60,14 @@ const quickActions = [
         action: "connect-wallet",
     },
     {
+        name: "Profile",
+        icon: User,
+        href: "/profile",
+    },
+    {
         name: "Settings",
         icon: Settings,
-        action: "settings",
+        href: "/settings",
     },
 ];
 
@@ -103,7 +88,7 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
             {/* Sidebar */}
             <div
                 className={cn(
-                    "fixed inset-y-0 left-0 z-50 w-64 bg-card border-r border-border transform transition-transform duration-300 ease-in-out lg:translate-x-0 lg:static lg:inset-0",
+                    "fixed inset-y-0 left-0 z-50 w-64 bg-card/95 backdrop-blur-sm border-r border-border transform transition-transform duration-300 ease-in-out lg:translate-x-0 lg:static lg:inset-0 lg:bg-card",
                     isOpen ? "translate-x-0" : "-translate-x-full",
                     collapsed && "lg:w-16"
                 )}
@@ -180,26 +165,39 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
 
                     {/* Quick Actions */}
                     <div className="p-4 border-t border-border space-y-2">
-                        {quickActions.map((action) => (
-                            <Button
-                                key={action.name}
-                                variant="outline"
-                                size="sm"
-                                className="w-full justify-start"
-                                onClick={() => {
-                                    if (action.action === "connect-wallet") {
-                                        // Handle wallet connection
-                                        console.log("Connect wallet");
-                                    } else if (action.action === "settings") {
-                                        // Handle settings
-                                        console.log("Open settings");
-                                    }
-                                }}
-                            >
-                                <action.icon className="w-4 h-4 mr-2" />
-                                {!collapsed && action.name}
-                            </Button>
-                        ))}
+                        {quickActions.map((action) => {
+                            if (action.href) {
+                                return (
+                                    <Link key={action.name} href={action.href}>
+                                        <Button
+                                            variant="outline"
+                                            size="sm"
+                                            className="w-full justify-start"
+                                        >
+                                            <action.icon className="w-4 h-4 mr-2" />
+                                            {!collapsed && action.name}
+                                        </Button>
+                                    </Link>
+                                );
+                            }
+                            return (
+                                <Button
+                                    key={action.name}
+                                    variant="outline"
+                                    size="sm"
+                                    className="w-full justify-start"
+                                    onClick={() => {
+                                        if (action.action === "connect-wallet") {
+                                            // Handle wallet connection
+                                            console.log("Connect wallet");
+                                        }
+                                    }}
+                                >
+                                    <action.icon className="w-4 h-4 mr-2" />
+                                    {!collapsed && action.name}
+                                </Button>
+                            );
+                        })}
                     </div>
 
                     {/* Footer */}

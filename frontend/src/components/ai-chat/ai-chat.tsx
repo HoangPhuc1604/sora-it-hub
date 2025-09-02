@@ -159,9 +159,9 @@ export function AIChat() {
                 </div>
             </div>
 
-            <div className="flex-1 flex overflow-hidden">
+            <div className="flex-1 flex flex-col lg:flex-row overflow-hidden">
                 {/* Chat Area */}
-                <div className="flex-1 flex flex-col">
+                <div className="flex-1 flex flex-col min-w-0">
                     {/* Messages */}
                     <div className="flex-1 overflow-y-auto p-6 space-y-4">
                         {messages.map((message) => (
@@ -267,7 +267,7 @@ export function AIChat() {
                 </div>
 
                 {/* Quick Prompts Sidebar */}
-                <div className="w-80 border-l border-border p-6 bg-muted/20">
+                <div className="w-full lg:w-80 border-t lg:border-t-0 lg:border-l border-border p-4 lg:p-6 bg-muted/20">
                     <h3 className="text-lg font-semibold text-foreground mb-4">Quick Prompts</h3>
                     <div className="space-y-3">
                         {quickPrompts.map((prompt, index) => (

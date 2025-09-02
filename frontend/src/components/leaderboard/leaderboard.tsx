@@ -112,9 +112,9 @@ export function Leaderboard() {
     return (
         <div className="space-y-6">
             {/* Header */}
-            <div className="flex items-center justify-between">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between space-y-4 sm:space-y-0">
                 <div>
-                    <h1 className="text-3xl font-bold text-foreground">Leaderboard</h1>
+                    <h1 className="text-2xl sm:text-3xl font-bold text-foreground">Leaderboard</h1>
                     <p className="text-muted-foreground">
                         Top contributors and NFT creators in the SoraITHub community
                     </p>

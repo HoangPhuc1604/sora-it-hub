@@ -41,12 +41,12 @@ const stats = [
         description: "Knowledge tokens created",
     },
     {
-        title: "Code Repositories",
-        value: "1,856",
-        change: "+15.3%",
+        title: "Leaderboard Rank",
+        value: "#42",
+        change: "+5",
         changeType: "positive" as const,
-        icon: Code,
-        description: "Shared code projects",
+        icon: Trophy,
+        description: "Your current ranking",
     },
 ];
 
@@ -264,8 +264,8 @@ export function Dashboard() {
                             <span>Start AI Chat</span>
                         </Button>
                         <Button variant="outline" className="h-20 flex flex-col items-center justify-center space-y-2 crypto-border">
-                            <Code className="w-6 h-6" />
-                            <span>Share Code</span>
+                            <Trophy className="w-6 h-6" />
+                            <span>View Leaderboard</span>
                         </Button>
                         <Button variant="outline" className="h-20 flex flex-col items-center justify-center space-y-2 crypto-border">
                             <Zap className="w-6 h-6" />
