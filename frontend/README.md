@@ -41,6 +41,6 @@ A modern, futuristic IT support platform that combines AI assistance, social net
 3. **Share Knowledge**: Create posts and mint NFTs
 4. **Explore Community**: Discover content and connect with others
 
-## 📄 License
+## License
 
 This project is licensed under the MIT License.
