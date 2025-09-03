@@ -1,11 +1,23 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Orbitron, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import { AppLayout } from "@/components/layout/app-layout";
 
 const inter = Inter({
     subsets: ["latin"],
     variable: "--font-inter",
+});
+
+const orbitron = Orbitron({
+    subsets: ["latin"],
+    variable: "--font-orbitron",
+    display: "swap",
+});
+
+const spaceGrotesk = Space_Grotesk({
+    subsets: ["latin"],
+    variable: "--font-space-grotesk",
+    display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -20,7 +32,7 @@ export default function RootLayout({
 }>) {
     return (
         <html lang="en" className="dark">
-            <body className={`${inter.variable} font-sans modern-bg-animated min-h-screen`}>
+            <body className={`${inter.variable} ${orbitron.variable} ${spaceGrotesk.variable} font-sans modern-bg-animated min-h-screen`}>
                 <AppLayout>
                     {children}
                 </AppLayout>

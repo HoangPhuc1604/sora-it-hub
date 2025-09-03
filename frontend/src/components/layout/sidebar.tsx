@@ -18,6 +18,7 @@ import {
     ChevronRight,
     Zap,
     Trophy,
+    Sparkles,
 } from "lucide-react";
 
 interface SidebarProps {
@@ -49,6 +50,12 @@ const navigation = [
         href: "/leaderboard",
         icon: Trophy,
         badge: null,
+    },
+    {
+        name: "Showcase",
+        href: "/showcase",
+        icon: Sparkles,
+        badge: "NEW",
     },
 ];
 
@@ -97,12 +104,17 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
                     <div className="flex items-center justify-between p-4 border-b border-border/50">
                         {!collapsed && (
                             <div className="flex items-center space-x-3">
-                                <div className="w-8 h-8 rounded-lg web3-gradient flex items-center justify-center">
-                                    <Zap className="w-5 h-5 text-white" />
+                                <div className="relative">
+                                    <img
+                                        src="/logo.png"
+                                        alt="SoraITHub Logo"
+                                        className="w-8 h-8 rounded-lg object-contain"
+                                    />
+                                    <div className="absolute inset-0 rounded-lg crypto-glow opacity-30"></div>
                                 </div>
                                 <div>
-                                    <h1 className="text-lg font-bold text-foreground">SoraITHub</h1>
-                                    <p className="text-xs text-muted-foreground">IT Platform</p>
+                                    <h1 className="text-lg font-orbitron font-bold text-gradient-animated">SoraITHub</h1>
+                                    <p className="text-xs text-muted-foreground">Web3 IT Platform</p>
                                 </div>
                             </div>
                         )}
@@ -135,10 +147,10 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
                                     key={item.name}
                                     href={item.href}
                                     className={cn(
-                                        "flex items-center space-x-3 px-3 py-2 rounded-lg text-sm font-medium transition-colors",
+                                        "flex items-center space-x-3 px-3 py-2 rounded-lg text-sm font-medium transition-all duration-300 card-hover",
                                         isActive
-                                            ? "web3-gradient text-white shadow-lg"
-                                            : "text-muted-foreground hover:text-foreground hover:bg-primary/10"
+                                            ? "web3-gradient text-white shadow-lg crypto-glow"
+                                            : "text-muted-foreground hover:text-foreground hover:bg-primary/10 hover:crypto-border"
                                     )}
                                 >
                                     <item.icon className="w-5 h-5 flex-shrink-0" />
@@ -166,7 +178,7 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
                                         <Button
                                             variant="outline"
                                             size="sm"
-                                            className="w-full justify-start crypto-border hover:crypto-border-hover"
+                                            className="w-full justify-start crypto-border hover:crypto-border-hover button-glow"
                                         >
                                             <action.icon className="w-4 h-4 mr-2" />
                                             {!collapsed && action.name}
@@ -179,7 +191,7 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
                                     key={action.name}
                                     variant="outline"
                                     size="sm"
-                                    className="w-full justify-start crypto-border hover:crypto-border-hover"
+                                    className="w-full justify-start crypto-border hover:crypto-border-hover button-glow"
                                     onClick={() => {
                                         if (action.action === "connect-wallet") {
                                             // Handle wallet connection

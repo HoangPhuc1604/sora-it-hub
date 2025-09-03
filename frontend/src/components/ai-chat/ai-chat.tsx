@@ -140,7 +140,7 @@ export function AIChat() {
     };
 
     return (
-        <div className="h-screen flex flex-col bg-background">
+        <div className="h-screen flex flex-col bg-background cyber-grid">
             {/* Header */}
             <div className="glass-effect border-b border-border/50 p-6">
                 <div className="flex items-center justify-between">
@@ -149,7 +149,7 @@ export function AIChat() {
                             <Bot className="w-7 h-7 text-white" />
                         </div>
                         <div>
-                            <h1 className="text-2xl font-bold text-foreground flex items-center space-x-2">
+                            <h1 className="text-2xl font-orbitron font-bold text-foreground flex items-center space-x-2">
                                 <span>AI Assistant</span>
                                 <Sparkles className="w-5 h-5 text-primary" />
                             </h1>

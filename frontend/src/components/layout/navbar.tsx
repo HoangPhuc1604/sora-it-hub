@@ -19,6 +19,7 @@ import {
     Users,
     LayoutDashboard,
     Trophy,
+    Sparkles,
 } from "lucide-react";
 import {
     DropdownMenu,
@@ -38,6 +39,7 @@ const navigation = [
     { name: "AI Chat", href: "/ai-chat", icon: MessageSquare },
     { name: "Social Feed", href: "/social-feed", icon: Users },
     { name: "Leaderboard", href: "/leaderboard", icon: Trophy },
+    { name: "Showcase", href: "/showcase", icon: Sparkles },
 ];
 
 export function Navbar({ onMenuClick }: NavbarProps) {
@@ -61,11 +63,16 @@ export function Navbar({ onMenuClick }: NavbarProps) {
                         </Button>
 
                         {/* Logo */}
-                        <Link href="/" className="flex items-center space-x-2">
-                            <div className="w-8 h-8 rounded-lg web3-gradient flex items-center justify-center">
-                                <Zap className="w-5 h-5 text-white" />
+                        <Link href="/" className="flex items-center space-x-3">
+                            <div className="relative">
+                                <img
+                                    src="/logo.png"
+                                    alt="SoraITHub Logo"
+                                    className="w-10 h-10 rounded-lg object-contain"
+                                />
+                                <div className="absolute inset-0 rounded-lg crypto-glow opacity-50"></div>
                             </div>
-                            <span className="font-bold text-xl bg-gradient-to-r from-primary to-primary/70 bg-clip-text text-transparent">
+                            <span className="font-orbitron font-bold text-xl text-gradient-animated">
                                 SoraITHub
                             </span>
                         </Link>
@@ -81,8 +88,8 @@ export function Navbar({ onMenuClick }: NavbarProps) {
                                         variant={isActive ? "default" : "ghost"}
                                         size="sm"
                                         className={`flex items-center space-x-2 transition-all duration-200 ${isActive
-                                                ? "web3-gradient text-white shadow-lg"
-                                                : "hover:bg-primary/10 hover:text-primary"
+                                            ? "web3-gradient text-white shadow-lg"
+                                            : "hover:bg-primary/10 hover:text-primary"
                                             }`}
                                     >
                                         <item.icon className="w-4 h-4" />

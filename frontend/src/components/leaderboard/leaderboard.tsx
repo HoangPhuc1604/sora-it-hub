@@ -109,12 +109,12 @@ const categories = [
 
 export function Leaderboard() {
     return (
-        <div className="min-h-screen p-6">
+        <div className="min-h-screen p-6 cyber-grid">
             <div className="max-w-6xl mx-auto space-y-8">
                 {/* Header */}
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between space-y-4 sm:space-y-0">
                     <div>
-                        <h1 className="text-3xl sm:text-4xl font-bold text-foreground mb-2">Leaderboard</h1>
+                        <h1 className="text-3xl sm:text-4xl font-orbitron font-bold text-foreground mb-2">Leaderboard</h1>
                         <p className="text-muted-foreground text-lg">
                             Top contributors and NFT creators in the SoraITHub community
                         </p>

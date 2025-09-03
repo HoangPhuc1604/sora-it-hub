@@ -6,6 +6,11 @@ module.exports = {
     ],
     theme: {
         extend: {
+            fontFamily: {
+                'orbitron': ['var(--font-orbitron)', 'monospace'],
+                'space-grotesk': ['var(--font-space-grotesk)', 'sans-serif'],
+                'inter': ['var(--font-inter)', 'sans-serif'],
+            },
             borderRadius: {
                 lg: 'var(--radius)',
                 md: 'calc(var(--radius) - 2px)',

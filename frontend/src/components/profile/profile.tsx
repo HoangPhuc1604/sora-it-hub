@@ -44,7 +44,7 @@ export function Profile() {
     const [user] = useState<UserProfile>(mockUser);
 
     return (
-        <div className="min-h-screen p-6">
+        <div className="min-h-screen p-6 cyber-grid">
             <div className="max-w-4xl mx-auto space-y-8">
                 {/* Profile Header */}
                 <Card className="glass-effect border-border/50">

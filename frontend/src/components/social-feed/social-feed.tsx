@@ -160,7 +160,7 @@ export function SocialFeed() {
     };
 
     return (
-        <div className="min-h-screen p-6">
+        <div className="min-h-screen p-6 cyber-grid">
             <div className="max-w-4xl mx-auto space-y-8">
                 {/* Header */}
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between space-y-4 sm:space-y-0">
