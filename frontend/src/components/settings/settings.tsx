@@ -9,13 +9,11 @@ import {
     User,
     Bell,
     Palette,
-    Wallet,
     Save,
     Camera,
-    Monitor,
     Moon,
     Sun,
-    Lock,
+    Shield,
 } from "lucide-react";
 
 interface UserSettings {
@@ -30,7 +28,7 @@ interface UserSettings {
         push: boolean;
     };
     appearance: {
-        theme: "light" | "dark" | "system";
+        theme: "light" | "dark";
     };
     security: {
         twoFactor: boolean;
@@ -94,7 +92,7 @@ export function Settings() {
         }));
     };
 
-    const handleAppearanceChange = (field: keyof UserSettings["appearance"], value: "light" | "dark" | "system") => {
+    const handleAppearanceChange = (field: keyof UserSettings["appearance"], value: "light" | "dark") => {
         setSettings(prev => ({
             ...prev,
             appearance: {
@@ -115,216 +113,208 @@ export function Settings() {
     };
 
     return (
-        <div className="max-w-2xl mx-auto space-y-8">
-            {/* Header */}
-            <div className="flex items-center justify-between">
-                <div>
-                    <h1 className="text-2xl font-bold text-foreground">Settings</h1>
-                    <p className="text-muted-foreground">Manage your account preferences</p>
+        <div className="min-h-screen p-6">
+            <div className="max-w-4xl mx-auto space-y-8">
+                {/* Header */}
+                <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between space-y-4 sm:space-y-0">
+                    <div>
+                        <h1 className="text-3xl font-bold text-foreground">Settings</h1>
+                        <p className="text-muted-foreground">Manage your account preferences and security</p>
+                    </div>
+                    <Button
+                        onClick={handleSave}
+                        disabled={isSaving}
+                        className="web3-gradient text-white shadow-lg"
+                    >
+                        <Save className="w-4 h-4 mr-2" />
+                        {isSaving ? "Saving..." : "Save Changes"}
+                    </Button>
                 </div>
-                <Button onClick={handleSave} disabled={isSaving} className="web3-gradient text-white">
-                    <Save className="w-4 h-4 mr-2" />
-                    {isSaving ? "Saving..." : "Save"}
-                </Button>
+
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    {/* Profile Settings */}
+                    <Card className="glass-effect border-border/50">
+                        <CardHeader>
+                            <CardTitle className="flex items-center space-x-2">
+                                <User className="w-5 h-5 text-primary" />
+                                <span>Profile</span>
+                            </CardTitle>
+                        </CardHeader>
+                        <CardContent className="space-y-6">
+                            <div className="flex items-center space-x-4">
+                                <Avatar className="w-16 h-16">
+                                    <AvatarImage src={settings.profile.avatar} alt={settings.profile.name} />
+                                    <AvatarFallback className="bg-primary/20 text-primary">
+                                        <User className="w-6 h-6" />
+                                    </AvatarFallback>
+                                </Avatar>
+                                <Button variant="outline" size="sm" className="crypto-border">
+                                    <Camera className="w-4 h-4 mr-2" />
+                                    Change Avatar
+                                </Button>
+                            </div>
+
+                            <div className="space-y-4">
+                                <div className="space-y-2">
+                                    <label className="text-sm font-medium text-foreground">Name</label>
+                                    <Input
+                                        value={settings.profile.name}
+                                        onChange={(e) => handleProfileChange("name", e.target.value)}
+                                        placeholder="Your name"
+                                        className="glass-effect-light border-border/50"
+                                    />
+                                </div>
+                                <div className="space-y-2">
+                                    <label className="text-sm font-medium text-foreground">Username</label>
+                                    <Input
+                                        value={settings.profile.username}
+                                        onChange={(e) => handleProfileChange("username", e.target.value)}
+                                        placeholder="Your username"
+                                        className="glass-effect-light border-border/50"
+                                    />
+                                </div>
+                                <div className="space-y-2">
+                                    <label className="text-sm font-medium text-foreground">Bio</label>
+                                    <textarea
+                                        className="w-full px-3 py-2 glass-effect-light border border-border/50 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary/50 resize-none"
+                                        rows={3}
+                                        value={settings.profile.bio}
+                                        onChange={(e) => handleProfileChange("bio", e.target.value)}
+                                        placeholder="Tell us about yourself..."
+                                    />
+                                </div>
+                            </div>
+                        </CardContent>
+                    </Card>
+
+                    {/* Notifications */}
+                    <Card className="glass-effect border-border/50">
+                        <CardHeader>
+                            <CardTitle className="flex items-center space-x-2">
+                                <Bell className="w-5 h-5 text-primary" />
+                                <span>Notifications</span>
+                            </CardTitle>
+                        </CardHeader>
+                        <CardContent className="space-y-6">
+                            <div className="flex items-center justify-between p-4 rounded-lg glass-effect-light border border-border/30">
+                                <div>
+                                    <h3 className="font-medium text-foreground">Email Notifications</h3>
+                                    <p className="text-sm text-muted-foreground">Receive notifications via email</p>
+                                </div>
+                                <Button
+                                    variant={settings.notifications.email ? "default" : "outline"}
+                                    size="sm"
+                                    onClick={() => handleNotificationChange("email", !settings.notifications.email)}
+                                    className={settings.notifications.email ? "web3-gradient text-white" : "crypto-border"}
+                                >
+                                    {settings.notifications.email ? "On" : "Off"}
+                                </Button>
+                            </div>
+
+                            <div className="flex items-center justify-between p-4 rounded-lg glass-effect-light border border-border/30">
+                                <div>
+                                    <h3 className="font-medium text-foreground">Push Notifications</h3>
+                                    <p className="text-sm text-muted-foreground">Receive push notifications in browser</p>
+                                </div>
+                                <Button
+                                    variant={settings.notifications.push ? "default" : "outline"}
+                                    size="sm"
+                                    onClick={() => handleNotificationChange("push", !settings.notifications.push)}
+                                    className={settings.notifications.push ? "web3-gradient text-white" : "crypto-border"}
+                                >
+                                    {settings.notifications.push ? "On" : "Off"}
+                                </Button>
+                            </div>
+                        </CardContent>
+                    </Card>
+
+                    {/* Appearance */}
+                    <Card className="glass-effect border-border/50">
+                        <CardHeader>
+                            <CardTitle className="flex items-center space-x-2">
+                                <Palette className="w-5 h-5 text-primary" />
+                                <span>Appearance</span>
+                            </CardTitle>
+                        </CardHeader>
+                        <CardContent>
+                            <div className="p-4 rounded-lg glass-effect-light border border-border/30">
+                                <h3 className="font-medium text-foreground mb-4">Theme</h3>
+                                <div className="flex items-center space-x-3">
+                                    <Button
+                                        variant={settings.appearance.theme === "light" ? "default" : "outline"}
+                                        size="sm"
+                                        onClick={() => handleAppearanceChange("theme", "light")}
+                                        className={settings.appearance.theme === "light" ? "web3-gradient text-white" : "crypto-border"}
+                                    >
+                                        <Sun className="w-4 h-4 mr-2" />
+                                        Light
+                                    </Button>
+                                    <Button
+                                        variant={settings.appearance.theme === "dark" ? "default" : "outline"}
+                                        size="sm"
+                                        onClick={() => handleAppearanceChange("theme", "dark")}
+                                        className={settings.appearance.theme === "dark" ? "web3-gradient text-white" : "crypto-border"}
+                                    >
+                                        <Moon className="w-4 h-4 mr-2" />
+                                        Dark
+                                    </Button>
+                                </div>
+                            </div>
+                        </CardContent>
+                    </Card>
+
+                    {/* Security */}
+                    <Card className="glass-effect border-border/50">
+                        <CardHeader>
+                            <CardTitle className="flex items-center space-x-2">
+                                <Shield className="w-5 h-5 text-primary" />
+                                <span>Security</span>
+                            </CardTitle>
+                        </CardHeader>
+                        <CardContent>
+                            <div className="space-y-4">
+                                <div className="flex items-center justify-between p-4 rounded-lg glass-effect-light border border-border/30">
+                                    <div>
+                                        <h3 className="font-medium text-foreground">Two-Factor Authentication</h3>
+                                        <p className="text-sm text-muted-foreground">Add an extra layer of security</p>
+                                    </div>
+                                    <Button
+                                        variant={settings.security.twoFactor ? "default" : "outline"}
+                                        size="sm"
+                                        onClick={() => handleSecurityChange("twoFactor", !settings.security.twoFactor)}
+                                        className={settings.security.twoFactor ? "web3-gradient text-white" : "crypto-border"}
+                                    >
+                                        {settings.security.twoFactor ? "Enabled" : "Enable"}
+                                    </Button>
+                                </div>
+
+                                <div className="flex items-center justify-between p-4 rounded-lg glass-effect-light border border-border/30">
+                                    <div>
+                                        <h3 className="font-medium text-foreground">Wallet Connection</h3>
+                                        <p className="text-sm text-muted-foreground">
+                                            {settings.wallet.connected ? "Connected" : "Not connected"}
+                                        </p>
+                                    </div>
+                                    <Button variant="outline" size="sm" className="crypto-border">
+                                        {settings.wallet.connected ? "Disconnect" : "Connect"}
+                                    </Button>
+                                </div>
+
+                                {settings.wallet.connected && (
+                                    <div className="space-y-2">
+                                        <label className="text-sm font-medium text-foreground">Wallet Address</label>
+                                        <Input
+                                            value={settings.wallet.address}
+                                            readOnly
+                                            className="font-mono glass-effect-light border-border/50"
+                                        />
+                                    </div>
+                                )}
+                            </div>
+                        </CardContent>
+                    </Card>
+                </div>
             </div>
-
-            {/* Profile Settings */}
-            <Card className="glass-effect crypto-border">
-                <CardHeader>
-                    <CardTitle className="flex items-center space-x-2">
-                        <User className="w-5 h-5" />
-                        <span>Profile</span>
-                    </CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                    <div className="flex items-center space-x-4">
-                        <Avatar className="w-16 h-16">
-                            <AvatarImage src={settings.profile.avatar} alt={settings.profile.name} />
-                            <AvatarFallback>
-                                <User className="w-6 h-6" />
-                            </AvatarFallback>
-                        </Avatar>
-                        <Button variant="outline" size="sm">
-                            <Camera className="w-4 h-4 mr-2" />
-                            Change Avatar
-                        </Button>
-                    </div>
-
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div className="space-y-2">
-                            <label className="text-sm font-medium text-foreground">Name</label>
-                            <Input
-                                value={settings.profile.name}
-                                onChange={(e) => handleProfileChange("name", e.target.value)}
-                                placeholder="Your name"
-                            />
-                        </div>
-                        <div className="space-y-2">
-                            <label className="text-sm font-medium text-foreground">Username</label>
-                            <Input
-                                value={settings.profile.username}
-                                onChange={(e) => handleProfileChange("username", e.target.value)}
-                                placeholder="Your username"
-                            />
-                        </div>
-                    </div>
-
-                    <div className="space-y-2">
-                        <label className="text-sm font-medium text-foreground">Bio</label>
-                        <textarea
-                            className="w-full px-3 py-2 bg-muted border border-border rounded-md focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary resize-none"
-                            rows={3}
-                            value={settings.profile.bio}
-                            onChange={(e) => handleProfileChange("bio", e.target.value)}
-                            placeholder="Tell us about yourself..."
-                        />
-                    </div>
-                </CardContent>
-            </Card>
-
-            {/* Notifications */}
-            <Card className="glass-effect crypto-border">
-                <CardHeader>
-                    <CardTitle className="flex items-center space-x-2">
-                        <Bell className="w-5 h-5" />
-                        <span>Notifications</span>
-                    </CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                    <div className="flex items-center justify-between">
-                        <div>
-                            <h3 className="font-medium text-foreground">Email Notifications</h3>
-                            <p className="text-sm text-muted-foreground">Receive notifications via email</p>
-                        </div>
-                        <Button
-                            variant={settings.notifications.email ? "default" : "outline"}
-                            size="sm"
-                            onClick={() => handleNotificationChange("email", !settings.notifications.email)}
-                        >
-                            {settings.notifications.email ? "On" : "Off"}
-                        </Button>
-                    </div>
-
-                    <div className="flex items-center justify-between">
-                        <div>
-                            <h3 className="font-medium text-foreground">Push Notifications</h3>
-                            <p className="text-sm text-muted-foreground">Receive push notifications in browser</p>
-                        </div>
-                        <Button
-                            variant={settings.notifications.push ? "default" : "outline"}
-                            size="sm"
-                            onClick={() => handleNotificationChange("push", !settings.notifications.push)}
-                        >
-                            {settings.notifications.push ? "On" : "Off"}
-                        </Button>
-                    </div>
-                </CardContent>
-            </Card>
-
-            {/* Appearance */}
-            <Card className="glass-effect crypto-border">
-                <CardHeader>
-                    <CardTitle className="flex items-center space-x-2">
-                        <Palette className="w-5 h-5" />
-                        <span>Appearance</span>
-                    </CardTitle>
-                </CardHeader>
-                <CardContent>
-                    <div className="flex items-center justify-between">
-                        <div>
-                            <h3 className="font-medium text-foreground">Theme</h3>
-                            <p className="text-sm text-muted-foreground">Choose your preferred theme</p>
-                        </div>
-                        <div className="flex items-center space-x-2">
-                            <Button
-                                variant={settings.appearance.theme === "light" ? "default" : "outline"}
-                                size="sm"
-                                onClick={() => handleAppearanceChange("theme", "light")}
-                            >
-                                <Sun className="w-4 h-4 mr-2" />
-                                Light
-                            </Button>
-                            <Button
-                                variant={settings.appearance.theme === "dark" ? "default" : "outline"}
-                                size="sm"
-                                onClick={() => handleAppearanceChange("theme", "dark")}
-                            >
-                                <Moon className="w-4 h-4 mr-2" />
-                                Dark
-                            </Button>
-                            <Button
-                                variant={settings.appearance.theme === "system" ? "default" : "outline"}
-                                size="sm"
-                                onClick={() => handleAppearanceChange("theme", "system")}
-                            >
-                                <Monitor className="w-4 h-4 mr-2" />
-                                System
-                            </Button>
-                        </div>
-                    </div>
-                </CardContent>
-            </Card>
-
-            {/* Security */}
-            <Card className="glass-effect crypto-border">
-                <CardHeader>
-                    <CardTitle className="flex items-center space-x-2">
-                        <Lock className="w-5 h-5" />
-                        <span>Security</span>
-                    </CardTitle>
-                </CardHeader>
-                <CardContent>
-                    <div className="flex items-center justify-between">
-                        <div>
-                            <h3 className="font-medium text-foreground">Two-Factor Authentication</h3>
-                            <p className="text-sm text-muted-foreground">Add an extra layer of security</p>
-                        </div>
-                        <Button
-                            variant={settings.security.twoFactor ? "default" : "outline"}
-                            size="sm"
-                            onClick={() => handleSecurityChange("twoFactor", !settings.security.twoFactor)}
-                        >
-                            {settings.security.twoFactor ? "Enabled" : "Enable"}
-                        </Button>
-                    </div>
-                </CardContent>
-            </Card>
-
-            {/* Wallet */}
-            <Card className="glass-effect crypto-border">
-                <CardHeader>
-                    <CardTitle className="flex items-center space-x-2">
-                        <Wallet className="w-5 h-5" />
-                        <span>Wallet</span>
-                    </CardTitle>
-                </CardHeader>
-                <CardContent>
-                    <div className="space-y-4">
-                        <div className="flex items-center justify-between">
-                            <div>
-                                <h3 className="font-medium text-foreground">Wallet Connection</h3>
-                                <p className="text-sm text-muted-foreground">
-                                    {settings.wallet.connected ? "Connected" : "Not connected"}
-                                </p>
-                            </div>
-                            <Button variant="outline" size="sm">
-                                {settings.wallet.connected ? "Disconnect" : "Connect"}
-                            </Button>
-                        </div>
-
-                        {settings.wallet.connected && (
-                            <div className="space-y-2">
-                                <label className="text-sm font-medium text-foreground">Wallet Address</label>
-                                <Input
-                                    value={settings.wallet.address}
-                                    readOnly
-                                    className="font-mono"
-                                />
-                            </div>
-                        )}
-                    </div>
-                </CardContent>
-            </Card>
         </div>
     );
 }

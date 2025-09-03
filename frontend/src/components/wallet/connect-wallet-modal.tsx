@@ -120,7 +120,7 @@ export function ConnectWalletModal({ isOpen, onClose, onConnect }: ConnectWallet
 
     return (
         <Dialog open={isOpen} onOpenChange={handleClose}>
-            <DialogContent className="sm:max-w-md glass-effect crypto-border">
+            <DialogContent className="sm:max-w-md glass-effect border-border/50">
                 <DialogHeader>
                     <DialogTitle className="flex items-center space-x-2">
                         <Wallet className="w-6 h-6 text-primary" />
@@ -134,7 +134,7 @@ export function ConnectWalletModal({ isOpen, onClose, onConnect }: ConnectWallet
                 {connectionStep === "select" && (
                     <div className="space-y-4">
                         {/* Security Notice */}
-                        <div className="p-4 bg-muted/50 rounded-lg border border-border">
+                        <div className="p-4 glass-effect-light border border-border/30 rounded-lg">
                             <div className="flex items-start space-x-3">
                                 <Shield className="w-5 h-5 text-green-400 mt-0.5" />
                                 <div>
@@ -153,7 +153,7 @@ export function ConnectWalletModal({ isOpen, onClose, onConnect }: ConnectWallet
                                 <Button
                                     key={wallet.id}
                                     variant="outline"
-                                    className="w-full justify-start h-auto p-4 crypto-border"
+                                    className="w-full justify-start h-auto p-4 crypto-border hover:crypto-border-hover"
                                     onClick={() => handleWalletSelect(wallet.id)}
                                     disabled={!wallet.installed}
                                 >
@@ -230,7 +230,7 @@ export function ConnectWalletModal({ isOpen, onClose, onConnect }: ConnectWallet
                                 You can now access all Web3 features
                             </p>
                         </div>
-                        <div className="p-4 bg-muted/50 rounded-lg">
+                        <div className="p-4 glass-effect-light border border-border/30 rounded-lg">
                             <div className="flex items-center justify-between">
                                 <span className="text-sm text-muted-foreground">Connected Address:</span>
                                 <div className="flex items-center space-x-2">
@@ -255,7 +255,7 @@ export function ConnectWalletModal({ isOpen, onClose, onConnect }: ConnectWallet
                                 Please try again or use a different wallet
                             </p>
                         </div>
-                        <Button onClick={() => setConnectionStep("select")} className="w-full">
+                        <Button onClick={() => setConnectionStep("select")} className="w-full web3-gradient text-white">
                             Try Again
                         </Button>
                     </div>

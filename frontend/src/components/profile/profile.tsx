@@ -9,9 +9,11 @@ import {
     User,
     Edit,
     Camera,
-    Heart,
     MessageSquare,
     Zap,
+    Settings,
+    Trophy,
+    Code,
 } from "lucide-react";
 
 interface UserProfile {
@@ -26,15 +28,6 @@ interface UserProfile {
     };
 }
 
-interface Post {
-    id: string;
-    content: string;
-    timestamp: Date;
-    likes: number;
-    isNft: boolean;
-    nftValue?: string;
-}
-
 const mockUser: UserProfile = {
     name: "John Doe",
     username: "johndoe",
@@ -47,145 +40,156 @@ const mockUser: UserProfile = {
     },
 };
 
-const mockPosts: Post[] = [
-    {
-        id: "1",
-        content: "Just finished building a React performance optimization tool that reduces bundle size by 40%.",
-        timestamp: new Date(Date.now() - 1000 * 60 * 60 * 2),
-        likes: 24,
-        isNft: true,
-        nftValue: "0.15 ETH",
-    },
-    {
-        id: "2",
-        content: "Sharing my guide on building effective AI chat interfaces with modern UX patterns.",
-        timestamp: new Date(Date.now() - 1000 * 60 * 60 * 6),
-        likes: 18,
-        isNft: false,
-    },
-    {
-        id: "3",
-        content: "Created a complete Web3 authentication system with wallet integration.",
-        timestamp: new Date(Date.now() - 1000 * 60 * 60 * 12),
-        likes: 31,
-        isNft: true,
-        nftValue: "0.25 ETH",
-    },
-];
-
 export function Profile() {
     const [user] = useState<UserProfile>(mockUser);
-    const [posts] = useState<Post[]>(mockPosts);
 
     return (
-        <div className="max-w-2xl mx-auto space-y-8">
-            {/* Profile Header */}
-            <Card className="glass-effect crypto-border">
-                <CardContent className="p-6">
-                    <div className="flex items-center space-x-4">
-                        <div className="relative">
-                            <Avatar className="w-20 h-20">
-                                <AvatarImage src={user.avatar} alt={user.name} />
-                                <AvatarFallback>
-                                    <User className="w-8 h-8" />
-                                </AvatarFallback>
-                            </Avatar>
-                            <Button
-                                size="sm"
-                                className="absolute -bottom-1 -right-1 rounded-full w-6 h-6 p-0"
-                                variant="outline"
-                            >
-                                <Camera className="w-3 h-3" />
-                            </Button>
-                        </div>
-                        <div className="flex-1">
-                            <h1 className="text-2xl font-bold text-foreground">{user.name}</h1>
-                            <p className="text-muted-foreground">@{user.username}</p>
-                            <p className="text-sm text-muted-foreground mt-1">{user.bio}</p>
-                        </div>
-                        <Button variant="outline" size="sm" className="crypto-border">
-                            <Edit className="w-4 h-4 mr-2" />
-                            Edit
-                        </Button>
-                    </div>
-
-                    {/* Stats */}
-                    <div className="flex items-center justify-center space-x-8 mt-6 pt-6 border-t border-border">
-                        <div className="text-center">
-                            <div className="text-xl font-bold text-foreground">{user.stats.posts}</div>
-                            <div className="text-sm text-muted-foreground">Posts</div>
-                        </div>
-                        <div className="text-center">
-                            <div className="text-xl font-bold text-foreground">{user.stats.followers}</div>
-                            <div className="text-sm text-muted-foreground">Followers</div>
-                        </div>
-                        <div className="text-center">
-                            <div className="text-xl font-bold text-foreground">{user.stats.nfts}</div>
-                            <div className="text-sm text-muted-foreground">NFTs</div>
-                        </div>
-                    </div>
-                </CardContent>
-            </Card>
-
-            {/* Posts */}
-            <div className="space-y-6">
-                <h2 className="text-xl font-semibold text-foreground">Recent Posts</h2>
-                {posts.map((post) => (
-                    <Card key={post.id} className="glass-effect crypto-border">
-                        <CardContent className="p-4">
-                            <div className="flex items-start space-x-3">
-                                <Avatar className="w-10 h-10">
-                                    <AvatarImage src={user.avatar} />
-                                    <AvatarFallback>
-                                        <User className="w-4 h-4" />
+        <div className="min-h-screen p-6">
+            <div className="max-w-4xl mx-auto space-y-8">
+                {/* Profile Header */}
+                <Card className="glass-effect border-border/50">
+                    <CardContent className="p-8">
+                        <div className="flex flex-col md:flex-row items-center md:items-start space-y-6 md:space-y-0 md:space-x-8">
+                            <div className="relative">
+                                <Avatar className="w-24 h-24">
+                                    <AvatarImage src={user.avatar} alt={user.name} />
+                                    <AvatarFallback className="bg-primary/20 text-primary">
+                                        <User className="w-10 h-10" />
                                     </AvatarFallback>
                                 </Avatar>
-                                <div className="flex-1">
-                                    <div className="flex items-center space-x-2 mb-2">
-                                        <span className="font-semibold text-foreground">{user.name}</span>
-                                        <span className="text-sm text-muted-foreground">
-                                            {post.timestamp.toLocaleDateString()}
-                                        </span>
-                                        {post.isNft && (
-                                            <Badge variant="secondary" className="flex items-center space-x-1">
-                                                <Zap className="w-3 h-3" />
-                                                <span>NFT</span>
-                                            </Badge>
-                                        )}
-                                    </div>
-                                    <p className="text-foreground mb-3">{post.content}</p>
+                                <Button
+                                    size="sm"
+                                    className="absolute -bottom-2 -right-2 rounded-full w-8 h-8 p-0 crypto-border"
+                                    variant="outline"
+                                >
+                                    <Camera className="w-4 h-4" />
+                                </Button>
+                            </div>
 
-                                    {post.isNft && post.nftValue && (
-                                        <div className="p-3 bg-primary/10 rounded-lg border border-primary/20 mb-3">
-                                            <div className="flex items-center justify-between">
-                                                <div className="flex items-center space-x-2">
-                                                    <Zap className="w-4 h-4 text-primary" />
-                                                    <span className="text-sm font-medium text-primary">
-                                                        {post.nftValue}
-                                                    </span>
-                                                </div>
-                                                <Button size="sm" variant="outline" className="crypto-border">
-                                                    Collect
-                                                </Button>
-                                            </div>
-                                        </div>
-                                    )}
+                            <div className="flex-1 text-center md:text-left">
+                                <h1 className="text-3xl font-bold text-foreground mb-2">{user.name}</h1>
+                                <p className="text-muted-foreground text-lg mb-3">@{user.username}</p>
+                                <p className="text-muted-foreground mb-6 max-w-md mx-auto md:mx-0">{user.bio}</p>
 
-                                    <div className="flex items-center space-x-4">
-                                        <Button variant="ghost" size="sm">
-                                            <Heart className="w-4 h-4 mr-2" />
-                                            {post.likes}
-                                        </Button>
-                                        <Button variant="ghost" size="sm">
-                                            <MessageSquare className="w-4 h-4 mr-2" />
-                                            Reply
-                                        </Button>
-                                    </div>
+                                <div className="flex flex-col sm:flex-row items-center space-y-3 sm:space-y-0 sm:space-x-4">
+                                    <Button className="web3-gradient text-white shadow-lg">
+                                        <Edit className="w-4 h-4 mr-2" />
+                                        Edit Profile
+                                    </Button>
+                                    <Button variant="outline" className="crypto-border hover:crypto-border-hover">
+                                        <Settings className="w-4 h-4 mr-2" />
+                                        Settings
+                                    </Button>
                                 </div>
                             </div>
+                        </div>
+
+                        {/* Stats */}
+                        <div className="grid grid-cols-3 gap-8 mt-8 pt-8 border-t border-border/50">
+                            <div className="text-center">
+                                <div className="text-2xl font-bold text-foreground mb-1">{user.stats.posts}</div>
+                                <div className="text-sm text-muted-foreground">Posts</div>
+                            </div>
+                            <div className="text-center">
+                                <div className="text-2xl font-bold text-foreground mb-1">{user.stats.followers}</div>
+                                <div className="text-sm text-muted-foreground">Followers</div>
+                            </div>
+                            <div className="text-center">
+                                <div className="text-2xl font-bold text-foreground mb-1">{user.stats.nfts}</div>
+                                <div className="text-sm text-muted-foreground">NFTs</div>
+                            </div>
+                        </div>
+                    </CardContent>
+                </Card>
+
+                {/* Quick Actions */}
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <Card className="glass-effect border-border/50 card-hover">
+                        <CardContent className="p-6 text-center">
+                            <div className="w-12 h-12 rounded-xl web3-gradient flex items-center justify-center mx-auto mb-4">
+                                <Code className="w-6 h-6 text-white" />
+                            </div>
+                            <h3 className="font-semibold text-foreground mb-2">Code Projects</h3>
+                            <p className="text-sm text-muted-foreground mb-4">View your coding projects and contributions</p>
+                            <Button variant="outline" size="sm" className="crypto-border">
+                                View Projects
+                            </Button>
                         </CardContent>
                     </Card>
-                ))}
+
+                    <Card className="glass-effect border-border/50 card-hover">
+                        <CardContent className="p-6 text-center">
+                            <div className="w-12 h-12 rounded-xl web3-gradient flex items-center justify-center mx-auto mb-4">
+                                <Trophy className="w-6 h-6 text-white" />
+                            </div>
+                            <h3 className="font-semibold text-foreground mb-2">Achievements</h3>
+                            <p className="text-sm text-muted-foreground mb-4">Track your progress and achievements</p>
+                            <Button variant="outline" size="sm" className="crypto-border">
+                                View Achievements
+                            </Button>
+                        </CardContent>
+                    </Card>
+
+                    <Card className="glass-effect border-border/50 card-hover">
+                        <CardContent className="p-6 text-center">
+                            <div className="w-12 h-12 rounded-xl web3-gradient flex items-center justify-center mx-auto mb-4">
+                                <Zap className="w-6 h-6 text-white" />
+                            </div>
+                            <h3 className="font-semibold text-foreground mb-2">NFT Collection</h3>
+                            <p className="text-sm text-muted-foreground mb-4">Manage your NFT collection and assets</p>
+                            <Button variant="outline" size="sm" className="crypto-border">
+                                View Collection
+                            </Button>
+                        </CardContent>
+                    </Card>
+                </div>
+
+                {/* Recent Activity */}
+                <Card className="glass-effect border-border/50">
+                    <CardContent className="p-6">
+                        <h2 className="text-xl font-semibold text-foreground mb-6">Recent Activity</h2>
+                        <div className="space-y-4">
+                            <div className="flex items-center space-x-4 p-4 rounded-lg glass-effect-light border border-border/30">
+                                <div className="w-10 h-10 rounded-lg bg-primary/20 flex items-center justify-center">
+                                    <Code className="w-5 h-5 text-primary" />
+                                </div>
+                                <div className="flex-1">
+                                    <p className="text-foreground font-medium">Created a new React component</p>
+                                    <p className="text-sm text-muted-foreground">2 hours ago</p>
+                                </div>
+                                <Badge variant="secondary" className="crypto-border">
+                                    Code
+                                </Badge>
+                            </div>
+
+                            <div className="flex items-center space-x-4 p-4 rounded-lg glass-effect-light border border-border/30">
+                                <div className="w-10 h-10 rounded-lg bg-primary/20 flex items-center justify-center">
+                                    <MessageSquare className="w-5 h-5 text-primary" />
+                                </div>
+                                <div className="flex-1">
+                                    <p className="text-foreground font-medium">Answered a question in AI Chat</p>
+                                    <p className="text-sm text-muted-foreground">5 hours ago</p>
+                                </div>
+                                <Badge variant="secondary" className="crypto-border">
+                                    Help
+                                </Badge>
+                            </div>
+
+                            <div className="flex items-center space-x-4 p-4 rounded-lg glass-effect-light border border-border/30">
+                                <div className="w-10 h-10 rounded-lg bg-primary/20 flex items-center justify-center">
+                                    <Trophy className="w-5 h-5 text-primary" />
+                                </div>
+                                <div className="flex-1">
+                                    <p className="text-foreground font-medium">Earned &quot;Code Master&quot; badge</p>
+                                    <p className="text-sm text-muted-foreground">1 day ago</p>
+                                </div>
+                                <Badge variant="secondary" className="crypto-border">
+                                    Achievement
+                                </Badge>
+                            </div>
+                        </div>
+                    </CardContent>
+                </Card>
             </div>
         </div>
     );

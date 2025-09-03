@@ -160,181 +160,185 @@ export function SocialFeed() {
     };
 
     return (
-        <div className="max-w-4xl mx-auto space-y-8">
-            {/* Header */}
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between space-y-4 sm:space-y-0">
-                <div>
-                    <h1 className="text-2xl sm:text-3xl font-bold text-foreground">Social Feed</h1>
-                    <p className="text-muted-foreground">Share knowledge, mint NFTs, and connect with the IT community</p>
-                </div>
-                <div className="flex items-center space-x-2">
-                    <Button variant="outline" size="sm">
-                        <Filter className="w-4 h-4 mr-2" />
-                        Filter
-                    </Button>
-                    <Button variant="outline" size="sm">
-                        <Search className="w-4 h-4 mr-2" />
-                        Search
-                    </Button>
-                </div>
-            </div>
-
-            {/* Create Post */}
-            <Card className="glass-effect crypto-border">
-                <CardHeader>
-                    <div className="flex items-center space-x-3">
-                        <Avatar className="w-10 h-10">
-                            <AvatarImage src="/placeholder-avatar.jpg" />
-                            <AvatarFallback>
-                                <Plus className="w-5 h-5" />
-                            </AvatarFallback>
-                        </Avatar>
-                        <div className="flex-1">
-                            <Textarea
-                                value={newPost}
-                                onChange={(e) => setNewPost(e.target.value)}
-                                placeholder="Share your knowledge, code, or mint an NFT..."
-                                className="min-h-[100px] resize-none border-0 p-0 focus-visible:ring-0"
-                            />
-                        </div>
+        <div className="min-h-screen p-6">
+            <div className="max-w-4xl mx-auto space-y-8">
+                {/* Header */}
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between space-y-4 sm:space-y-0">
+                    <div>
+                        <h1 className="text-3xl sm:text-4xl font-bold text-foreground mb-2">Social Feed</h1>
+                        <p className="text-muted-foreground text-lg">Share knowledge, mint NFTs, and connect with the IT community</p>
                     </div>
-                </CardHeader>
-                <CardContent>
-                    <div className="flex items-center justify-between">
-                        <div className="flex items-center space-x-2">
-                            <Button
-                                variant={selectedType === "text" ? "default" : "outline"}
-                                size="sm"
-                                onClick={() => setSelectedType("text")}
-                            >
-                                <FileText className="w-4 h-4 mr-2" />
-                                Text
-                            </Button>
-                            <Button
-                                variant={selectedType === "code" ? "default" : "outline"}
-                                size="sm"
-                                onClick={() => setSelectedType("code")}
-                            >
-                                <Code className="w-4 h-4 mr-2" />
-                                Code
-                            </Button>
-                            <Button
-                                variant={selectedType === "nft" ? "default" : "outline"}
-                                size="sm"
-                                onClick={() => setSelectedType("nft")}
-                                className="crypto-border"
-                            >
-                                <Zap className="w-4 h-4 mr-2" />
-                                Mint NFT
-                            </Button>
-                        </div>
-                        <Button
-                            onClick={handleCreatePost}
-                            disabled={!newPost.trim()}
-                            className="web3-gradient text-white"
-                        >
-                            <Plus className="w-4 h-4 mr-2" />
-                            {selectedType === "nft" ? "Mint & Post" : "Post"}
+                    <div className="flex items-center space-x-3">
+                        <Button variant="outline" size="sm" className="crypto-border hover:crypto-border-hover">
+                            <Filter className="w-4 h-4 mr-2" />
+                            Filter
+                        </Button>
+                        <Button variant="outline" size="sm" className="crypto-border hover:crypto-border-hover">
+                            <Search className="w-4 h-4 mr-2" />
+                            Search
                         </Button>
                     </div>
-                </CardContent>
-            </Card>
+                </div>
 
-            {/* Posts Feed */}
-            <div className="space-y-8">
-                {posts.map((post) => (
-                    <Card key={post.id} className="glass-effect crypto-border">
-                        <CardHeader>
-                            <div className="flex items-center justify-between">
-                                <div className="flex items-center space-x-3">
-                                    <Avatar className="w-10 h-10">
-                                        <AvatarImage src={post.author.avatar} />
-                                        <AvatarFallback>{post.author.name[0]}</AvatarFallback>
-                                    </Avatar>
-                                    <div>
-                                        <div className="flex items-center space-x-2">
-                                            <h3 className="font-semibold text-foreground">{post.author.name}</h3>
-                                            {post.author.verified && (
-                                                <Crown className="w-4 h-4 text-yellow-400" />
-                                            )}
-                                            <Badge variant="secondary" className="text-xs">
-                                                {post.author.nftCount} NFTs
-                                            </Badge>
-                                        </div>
-                                        <p className="text-sm text-muted-foreground">
-                                            {post.timestamp.toLocaleString()}
-                                        </p>
-                                    </div>
-                                </div>
-                                <Button variant="ghost" size="sm">
-                                    <MoreHorizontal className="w-4 h-4" />
+                {/* Create Post */}
+                <Card className="glass-effect border-border/50">
+                    <CardHeader>
+                        <div className="flex items-center space-x-3">
+                            <Avatar className="w-10 h-10">
+                                <AvatarImage src="/placeholder-avatar.jpg" />
+                                <AvatarFallback className="bg-primary/20 text-primary">
+                                    <Plus className="w-5 h-5" />
+                                </AvatarFallback>
+                            </Avatar>
+                            <div className="flex-1">
+                                <Textarea
+                                    value={newPost}
+                                    onChange={(e) => setNewPost(e.target.value)}
+                                    placeholder="Share your knowledge, code, or mint an NFT..."
+                                    className="min-h-[100px] resize-none border-0 p-0 focus-visible:ring-0 glass-effect-light"
+                                />
+                            </div>
+                        </div>
+                    </CardHeader>
+                    <CardContent>
+                        <div className="flex items-center justify-between">
+                            <div className="flex items-center space-x-2">
+                                <Button
+                                    variant={selectedType === "text" ? "default" : "outline"}
+                                    size="sm"
+                                    onClick={() => setSelectedType("text")}
+                                    className={selectedType === "text" ? "web3-gradient text-white" : "crypto-border"}
+                                >
+                                    <FileText className="w-4 h-4 mr-2" />
+                                    Text
+                                </Button>
+                                <Button
+                                    variant={selectedType === "code" ? "default" : "outline"}
+                                    size="sm"
+                                    onClick={() => setSelectedType("code")}
+                                    className={selectedType === "code" ? "web3-gradient text-white" : "crypto-border"}
+                                >
+                                    <Code className="w-4 h-4 mr-2" />
+                                    Code
+                                </Button>
+                                <Button
+                                    variant={selectedType === "nft" ? "default" : "outline"}
+                                    size="sm"
+                                    onClick={() => setSelectedType("nft")}
+                                    className={selectedType === "nft" ? "web3-gradient text-white" : "crypto-border"}
+                                >
+                                    <Zap className="w-4 h-4 mr-2" />
+                                    Mint NFT
                                 </Button>
                             </div>
-                        </CardHeader>
-                        <CardContent>
-                            <div className="space-y-4">
-                                {/* Post Content */}
-                                <div className="text-foreground whitespace-pre-wrap">
-                                    {formatContent(post.content)}
+                            <Button
+                                onClick={handleCreatePost}
+                                disabled={!newPost.trim()}
+                                className="web3-gradient text-white shadow-lg button-glow"
+                            >
+                                <Plus className="w-4 h-4 mr-2" />
+                                {selectedType === "nft" ? "Mint & Post" : "Post"}
+                            </Button>
+                        </div>
+                    </CardContent>
+                </Card>
+
+                {/* Posts Feed */}
+                <div className="space-y-8">
+                    {posts.map((post) => (
+                        <Card key={post.id} className="glass-effect border-border/50 card-hover">
+                            <CardHeader>
+                                <div className="flex items-center justify-between">
+                                    <div className="flex items-center space-x-3">
+                                        <Avatar className="w-10 h-10">
+                                            <AvatarImage src={post.author.avatar} />
+                                            <AvatarFallback>{post.author.name[0]}</AvatarFallback>
+                                        </Avatar>
+                                        <div>
+                                            <div className="flex items-center space-x-2">
+                                                <h3 className="font-semibold text-foreground">{post.author.name}</h3>
+                                                {post.author.verified && (
+                                                    <Crown className="w-4 h-4 text-yellow-400" />
+                                                )}
+                                                <Badge variant="secondary" className="text-xs">
+                                                    {post.author.nftCount} NFTs
+                                                </Badge>
+                                            </div>
+                                            <p className="text-sm text-muted-foreground">
+                                                {post.timestamp.toLocaleString()}
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <Button variant="ghost" size="sm">
+                                        <MoreHorizontal className="w-4 h-4" />
+                                    </Button>
                                 </div>
-
-                                {/* Tags */}
-                                {post.tags.length > 0 && (
-                                    <div className="flex flex-wrap gap-2">
-                                        {post.tags.map((tag, index) => (
-                                            <Badge key={index} variant="outline" className="text-xs">
-                                                #{tag}
-                                            </Badge>
-                                        ))}
+                            </CardHeader>
+                            <CardContent>
+                                <div className="space-y-4">
+                                    {/* Post Content */}
+                                    <div className="text-foreground whitespace-pre-wrap">
+                                        {formatContent(post.content)}
                                     </div>
-                                )}
 
-                                {/* NFT Value */}
-                                {post.nftValue && (
-                                    <div className="flex items-center space-x-2 p-3 bg-primary/10 rounded-lg border border-primary/20">
-                                        <Zap className="w-5 h-5 text-primary" />
-                                        <span className="text-sm font-medium text-primary">
-                                            NFT Value: {post.nftValue}
-                                        </span>
-                                        <Badge variant="secondary" className="text-xs">
-                                            <TrendingUp className="w-3 h-3 mr-1" />
-                                            +12%
-                                        </Badge>
-                                    </div>
-                                )}
-
-                                {/* Actions */}
-                                <div className="flex items-center justify-between pt-4 border-t border-border">
-                                    <div className="flex items-center space-x-6">
-                                        <Button
-                                            variant="ghost"
-                                            size="sm"
-                                            onClick={() => handleLike(post.id)}
-                                            className={post.isLiked ? "text-red-500" : ""}
-                                        >
-                                            <Heart className={`w-4 h-4 mr-2 ${post.isLiked ? "fill-current" : ""}`} />
-                                            {post.likes}
-                                        </Button>
-                                        <Button variant="ghost" size="sm">
-                                            <MessageCircle className="w-4 h-4 mr-2" />
-                                            {post.comments}
-                                        </Button>
-                                        <Button variant="ghost" size="sm">
-                                            <Share className="w-4 h-4 mr-2" />
-                                            {post.shares}
-                                        </Button>
-                                    </div>
-                                    {post.type === "nft" && (
-                                        <Button variant="outline" size="sm" className="crypto-border">
-                                            <Star className="w-4 h-4 mr-2" />
-                                            Collect NFT
-                                        </Button>
+                                    {/* Tags */}
+                                    {post.tags.length > 0 && (
+                                        <div className="flex flex-wrap gap-2">
+                                            {post.tags.map((tag, index) => (
+                                                <Badge key={index} variant="outline" className="text-xs">
+                                                    #{tag}
+                                                </Badge>
+                                            ))}
+                                        </div>
                                     )}
+
+                                    {/* NFT Value */}
+                                    {post.nftValue && (
+                                        <div className="flex items-center space-x-2 p-3 bg-primary/10 rounded-lg border border-primary/20">
+                                            <Zap className="w-5 h-5 text-primary" />
+                                            <span className="text-sm font-medium text-primary">
+                                                NFT Value: {post.nftValue}
+                                            </span>
+                                            <Badge variant="secondary" className="text-xs">
+                                                <TrendingUp className="w-3 h-3 mr-1" />
+                                                +12%
+                                            </Badge>
+                                        </div>
+                                    )}
+
+                                    {/* Actions */}
+                                    <div className="flex items-center justify-between pt-4 border-t border-border">
+                                        <div className="flex items-center space-x-6">
+                                            <Button
+                                                variant="ghost"
+                                                size="sm"
+                                                onClick={() => handleLike(post.id)}
+                                                className={post.isLiked ? "text-red-500" : ""}
+                                            >
+                                                <Heart className={`w-4 h-4 mr-2 ${post.isLiked ? "fill-current" : ""}`} />
+                                                {post.likes}
+                                            </Button>
+                                            <Button variant="ghost" size="sm">
+                                                <MessageCircle className="w-4 h-4 mr-2" />
+                                                {post.comments}
+                                            </Button>
+                                            <Button variant="ghost" size="sm">
+                                                <Share className="w-4 h-4 mr-2" />
+                                                {post.shares}
+                                            </Button>
+                                        </div>
+                                        {post.type === "nft" && (
+                                            <Button variant="outline" size="sm" className="crypto-border">
+                                                <Star className="w-4 h-4 mr-2" />
+                                                Collect NFT
+                                            </Button>
+                                        )}
+                                    </div>
                                 </div>
-                            </div>
-                        </CardContent>
-                    </Card>
-                ))}
+                            </CardContent>
+                        </Card>
+                    ))}
+                </div>
             </div>
         </div>
     );

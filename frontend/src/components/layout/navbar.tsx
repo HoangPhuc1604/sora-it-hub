@@ -9,7 +9,6 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { ConnectWalletModal } from "@/components/wallet/connect-wallet-modal";
 import {
     Menu,
-    Search,
     Bell,
     Wallet,
     User,
@@ -19,6 +18,7 @@ import {
     MessageSquare,
     Users,
     LayoutDashboard,
+    Trophy,
 } from "lucide-react";
 import {
     DropdownMenu,
@@ -37,6 +37,7 @@ const navigation = [
     { name: "Dashboard", href: "/", icon: LayoutDashboard },
     { name: "AI Chat", href: "/ai-chat", icon: MessageSquare },
     { name: "Social Feed", href: "/social-feed", icon: Users },
+    { name: "Leaderboard", href: "/leaderboard", icon: Trophy },
 ];
 
 export function Navbar({ onMenuClick }: NavbarProps) {
@@ -45,56 +46,57 @@ export function Navbar({ onMenuClick }: NavbarProps) {
     const [isWalletModalOpen, setIsWalletModalOpen] = useState(false);
 
     return (
-        <header className="bg-card/80 backdrop-blur-md border-b border-border sticky top-0 z-30">
+        <header className="glass-effect border-b border-border/50 sticky top-0 z-50">
             <div className="px-4 sm:px-6 lg:px-8">
                 <div className="flex items-center justify-between h-16">
-                    {/* Left side - Mobile menu and navigation */}
+                    {/* Left side - Mobile menu and Logo */}
                     <div className="flex items-center space-x-4">
                         <Button
                             variant="ghost"
                             size="sm"
                             onClick={onMenuClick}
-                            className="lg:hidden"
+                            className="lg:hidden hover:bg-primary/10"
                         >
                             <Menu className="w-5 h-5" />
                         </Button>
 
-                        {/* Desktop Navigation */}
-                        <nav className="hidden lg:flex space-x-1">
-                            {navigation.map((item) => {
-                                const isActive = pathname === item.href;
-                                return (
-                                    <Link key={item.name} href={item.href}>
-                                        <Button
-                                            variant={isActive ? "default" : "ghost"}
-                                            size="sm"
-                                            className="flex items-center space-x-2"
-                                        >
-                                            <item.icon className="w-4 h-4" />
-                                            <span>{item.name}</span>
-                                        </Button>
-                                    </Link>
-                                );
-                            })}
-                        </nav>
+                        {/* Logo */}
+                        <Link href="/" className="flex items-center space-x-2">
+                            <div className="w-8 h-8 rounded-lg web3-gradient flex items-center justify-center">
+                                <Zap className="w-5 h-5 text-white" />
+                            </div>
+                            <span className="font-bold text-xl bg-gradient-to-r from-primary to-primary/70 bg-clip-text text-transparent">
+                                SoraITHub
+                            </span>
+                        </Link>
                     </div>
 
-                    {/* Center - Search */}
-                    <div className="flex-1 max-w-lg mx-2 sm:mx-4 hidden md:block">
-                        <div className="relative">
-                            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground w-4 h-4" />
-                            <input
-                                type="text"
-                                placeholder="Search posts, users, or topics..."
-                                className="w-full pl-10 pr-4 py-2 bg-muted/50 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary text-sm transition-all duration-200"
-                            />
-                        </div>
-                    </div>
+                    {/* Center - Navigation */}
+                    <nav className="hidden lg:flex items-center space-x-1">
+                        {navigation.map((item) => {
+                            const isActive = pathname === item.href;
+                            return (
+                                <Link key={item.name} href={item.href}>
+                                    <Button
+                                        variant={isActive ? "default" : "ghost"}
+                                        size="sm"
+                                        className={`flex items-center space-x-2 transition-all duration-200 ${isActive
+                                                ? "web3-gradient text-white shadow-lg"
+                                                : "hover:bg-primary/10 hover:text-primary"
+                                            }`}
+                                    >
+                                        <item.icon className="w-4 h-4" />
+                                        <span className="font-medium">{item.name}</span>
+                                    </Button>
+                                </Link>
+                            );
+                        })}
+                    </nav>
 
                     {/* Right side - Actions and user menu */}
-                    <div className="flex items-center space-x-2">
+                    <div className="flex items-center space-x-3">
                         {/* Notifications */}
-                        <Button variant="ghost" size="sm" className="relative">
+                        <Button variant="ghost" size="sm" className="relative hover:bg-primary/10">
                             <Bell className="w-5 h-5" />
                             <Badge
                                 variant="destructive"
@@ -110,35 +112,35 @@ export function Navbar({ onMenuClick }: NavbarProps) {
                                 variant="outline"
                                 size="sm"
                                 onClick={() => setIsWalletModalOpen(true)}
-                                className="flex items-center space-x-2 crypto-border"
+                                className="flex items-center space-x-2 crypto-border hover:crypto-border-hover button-glow"
                             >
                                 <Wallet className="w-4 h-4" />
-                                <span className="hidden sm:inline">Connect Wallet</span>
+                                <span className="hidden sm:inline font-medium">Connect Wallet</span>
                             </Button>
                         ) : (
                             <Button
                                 variant="outline"
                                 size="sm"
-                                className="flex items-center space-x-2 crypto-border nft-glow"
+                                className="flex items-center space-x-2 crypto-border crypto-glow"
                             >
-                                <Zap className="w-4 h-4 text-green-400" />
-                                <span className="hidden sm:inline text-green-400">0x1234...5678</span>
+                                <Zap className="w-4 h-4 text-primary" />
+                                <span className="hidden sm:inline text-primary font-medium">0x1234...5678</span>
                             </Button>
                         )}
 
                         {/* User Menu */}
                         <DropdownMenu>
                             <DropdownMenuTrigger asChild>
-                                <Button variant="ghost" className="relative h-8 w-8 rounded-full">
+                                <Button variant="ghost" className="relative h-9 w-9 rounded-full hover:bg-primary/10">
                                     <Avatar className="h-8 w-8">
                                         <AvatarImage src="/placeholder-avatar.jpg" alt="User" />
-                                        <AvatarFallback>
+                                        <AvatarFallback className="bg-primary/20 text-primary">
                                             <User className="w-4 h-4" />
                                         </AvatarFallback>
                                     </Avatar>
                                 </Button>
                             </DropdownMenuTrigger>
-                            <DropdownMenuContent className="w-56" align="end" forceMount>
+                            <DropdownMenuContent className="w-56 glass-effect border-border/50" align="end" forceMount>
                                 <DropdownMenuLabel className="font-normal">
                                     <div className="flex flex-col space-y-1">
                                         <p className="text-sm font-medium leading-none">John Doe</p>
@@ -147,21 +149,21 @@ export function Navbar({ onMenuClick }: NavbarProps) {
                                         </p>
                                     </div>
                                 </DropdownMenuLabel>
-                                <DropdownMenuSeparator />
-                                <DropdownMenuItem asChild>
+                                <DropdownMenuSeparator className="bg-border/50" />
+                                <DropdownMenuItem asChild className="hover:bg-primary/10">
                                     <Link href="/profile">
                                         <User className="mr-2 h-4 w-4" />
                                         <span>Profile</span>
                                     </Link>
                                 </DropdownMenuItem>
-                                <DropdownMenuItem asChild>
+                                <DropdownMenuItem asChild className="hover:bg-primary/10">
                                     <Link href="/settings">
                                         <Settings className="mr-2 h-4 w-4" />
                                         <span>Settings</span>
                                     </Link>
                                 </DropdownMenuItem>
-                                <DropdownMenuSeparator />
-                                <DropdownMenuItem>
+                                <DropdownMenuSeparator className="bg-border/50" />
+                                <DropdownMenuItem className="hover:bg-destructive/10 text-destructive">
                                     <LogOut className="mr-2 h-4 w-4" />
                                     <span>Log out</span>
                                 </DropdownMenuItem>

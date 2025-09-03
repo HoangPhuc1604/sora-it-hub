@@ -3,7 +3,6 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import Image from "next/image";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -88,23 +87,18 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
             {/* Sidebar */}
             <div
                 className={cn(
-                    "fixed inset-y-0 left-0 z-50 w-64 bg-card/95 backdrop-blur-sm border-r border-border transform transition-transform duration-300 ease-in-out lg:translate-x-0 lg:static lg:inset-0 lg:bg-card/80",
+                    "fixed inset-y-0 left-0 z-50 w-64 glass-effect border-r border-border/50 transform transition-transform duration-300 ease-in-out lg:translate-x-0 lg:static lg:inset-0",
                     isOpen ? "translate-x-0" : "-translate-x-full",
                     collapsed && "lg:w-16"
                 )}
             >
                 <div className="flex flex-col h-full">
                     {/* Header */}
-                    <div className="flex items-center justify-between p-4 border-b border-border">
+                    <div className="flex items-center justify-between p-4 border-b border-border/50">
                         {!collapsed && (
                             <div className="flex items-center space-x-3">
-                                <div className="relative w-8 h-8">
-                                    <Image
-                                        src="/logo.png"
-                                        alt="SoraITHub"
-                                        fill
-                                        className="object-contain"
-                                    />
+                                <div className="w-8 h-8 rounded-lg web3-gradient flex items-center justify-center">
+                                    <Zap className="w-5 h-5 text-white" />
                                 </div>
                                 <div>
                                     <h1 className="text-lg font-bold text-foreground">SoraITHub</h1>
@@ -143,8 +137,8 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
                                     className={cn(
                                         "flex items-center space-x-3 px-3 py-2 rounded-lg text-sm font-medium transition-colors",
                                         isActive
-                                            ? "bg-primary text-primary-foreground"
-                                            : "text-muted-foreground hover:text-foreground hover:bg-accent"
+                                            ? "web3-gradient text-white shadow-lg"
+                                            : "text-muted-foreground hover:text-foreground hover:bg-primary/10"
                                     )}
                                 >
                                     <item.icon className="w-5 h-5 flex-shrink-0" />
@@ -164,7 +158,7 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
                     </nav>
 
                     {/* Quick Actions */}
-                    <div className="p-4 border-t border-border space-y-2">
+                    <div className="p-4 border-t border-border/50 space-y-2">
                         {quickActions.map((action) => {
                             if (action.href) {
                                 return (
@@ -172,7 +166,7 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
                                         <Button
                                             variant="outline"
                                             size="sm"
-                                            className="w-full justify-start"
+                                            className="w-full justify-start crypto-border hover:crypto-border-hover"
                                         >
                                             <action.icon className="w-4 h-4 mr-2" />
                                             {!collapsed && action.name}
@@ -185,7 +179,7 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
                                     key={action.name}
                                     variant="outline"
                                     size="sm"
-                                    className="w-full justify-start"
+                                    className="w-full justify-start crypto-border hover:crypto-border-hover"
                                     onClick={() => {
                                         if (action.action === "connect-wallet") {
                                             // Handle wallet connection
@@ -202,9 +196,9 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
 
                     {/* Footer */}
                     {!collapsed && (
-                        <div className="p-4 border-t border-border">
+                        <div className="p-4 border-t border-border/50">
                             <div className="flex items-center space-x-2 text-xs text-muted-foreground">
-                                <Zap className="w-3 h-3" />
+                                <Zap className="w-3 h-3 text-primary" />
                                 <span>Powered by Web3 & AI</span>
                             </div>
                         </div>
