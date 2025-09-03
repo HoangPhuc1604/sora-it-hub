@@ -23,6 +23,11 @@ const spaceGrotesk = Space_Grotesk({
 export const metadata: Metadata = {
     title: "SoraITHub - IT Support Platform with AI & NFT",
     description: "A modern IT support platform combining AI assistance, social networking, and NFT technology",
+    icons: {
+        icon: "/logo.png",
+        shortcut: "/logo.png",
+        apple: "/logo.png",
+    },
 };
 
 export default function RootLayout({

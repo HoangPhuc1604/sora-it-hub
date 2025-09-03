@@ -145,10 +145,10 @@ export function AIChat() {
                 <div className="flex items-center justify-between">
                     <div className="flex items-center space-x-3">
                         <div>
-                            <h1 className="text-lg md:text-xl font-orbitron font-bold text-foreground">
-                                <span>AI Assistant</span>
+                            <h1 className="text-3xl sm:text-4xl font-orbitron font-bold text-foreground mb-2">
+                                AI Assistant
                             </h1>
-                            <p className="text-xs md:text-sm text-muted-foreground">Your intelligent IT support companion</p>
+                            <p className="text-muted-foreground text-lg">Your intelligent IT support companion</p>
                         </div>
                     </div>
                     <div className="flex items-center space-x-2">
