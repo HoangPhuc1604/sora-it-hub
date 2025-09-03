@@ -35,7 +35,7 @@ export function LandingPage() {
                     density={1.5}
                     glowIntensity={0.5}
                     saturation={0.8}
-                    hueShift={280}
+                    hueShift={220}
                 />
             </div>
 
