@@ -30,12 +30,15 @@ export function LandingPage() {
             {/* Galaxy Background */}
             <div className="absolute inset-0 z-0">
                 <Galaxy
-                    mouseRepulsion={true}
-                    mouseInteraction={true}
-                    density={1.5}
-                    glowIntensity={0.5}
-                    saturation={0.8}
+                    mouseRepulsion={false}
+                    mouseInteraction={false}
+                    density={1.2}
+                    glowIntensity={0.2}
+                    saturation={0.3}
                     hueShift={220}
+                    twinkleIntensity={0.1}
+                    rotationSpeed={0.1}
+                    speed={0.5}
                 />
             </div>
 

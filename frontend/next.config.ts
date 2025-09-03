@@ -5,7 +5,20 @@ const nextConfig: NextConfig = {
         optimizePackageImports: ['lucide-react'],
     },
     images: {
-        domains: ['localhost'],
+        remotePatterns: [
+            {
+                protocol: 'http',
+                hostname: 'localhost',
+                port: '',
+                pathname: '/**',
+            },
+            {
+                protocol: 'https',
+                hostname: 'localhost',
+                port: '',
+                pathname: '/**',
+            },
+        ],
         formats: ['image/webp', 'image/avif'],
     },
     typescript: {
