@@ -34,7 +34,7 @@ interface Message {
 const quickPrompts = [
     {
         title: "Code Review",
-        prompt: "Review this code and suggest improvements:",
+        prompt: "Review this code:",
         icon: Code,
         color: "text-blue-400",
     },
@@ -140,46 +140,46 @@ export function AIChat() {
     };
 
     return (
-        <div className="h-screen flex flex-col bg-background cyber-grid">
-            {/* Header */}
-            <div className="glass-effect border-b border-border/50 p-6">
+        <div className="h-full flex flex-col bg-background cyber-grid">
+            {/* Header - Compact */}
+            <div className="glass-effect border-b border-border/50 p-3 md:p-4 flex-shrink-0">
                 <div className="flex items-center justify-between">
-                    <div className="flex items-center space-x-4">
-                        <div className="w-12 h-12 rounded-xl web3-gradient flex items-center justify-center crypto-glow">
-                            <Bot className="w-7 h-7 text-white" />
+                    <div className="flex items-center space-x-3">
+                        <div className="w-8 h-8 md:w-10 md:h-10 rounded-lg web3-gradient flex items-center justify-center crypto-glow">
+                            <Bot className="w-5 h-5 md:w-6 md:h-6 text-white" />
                         </div>
                         <div>
-                            <h1 className="text-2xl font-orbitron font-bold text-foreground flex items-center space-x-2">
+                            <h1 className="text-lg md:text-xl font-orbitron font-bold text-foreground flex items-center space-x-2">
                                 <span>AI Assistant</span>
-                                <Sparkles className="w-5 h-5 text-primary" />
+                                <Sparkles className="w-4 h-4 text-primary" />
                             </h1>
-                            <p className="text-muted-foreground">Your intelligent IT support companion</p>
+                            <p className="text-xs md:text-sm text-muted-foreground">Your intelligent IT support companion</p>
                         </div>
                     </div>
-                    <div className="flex items-center space-x-3">
-                        <Badge variant="secondary" className="flex items-center space-x-2 crypto-border">
+                    <div className="flex items-center space-x-2">
+                        <Badge variant="secondary" className="hidden md:flex items-center space-x-1 crypto-border text-xs">
                             <Zap className="w-3 h-3 text-primary" />
-                            <span className="font-medium">AI Powered</span>
+                            <span>AI Powered</span>
                         </Badge>
-                        <Button variant="outline" size="sm" className="crypto-border hover:crypto-border-hover">
-                            <Settings className="w-4 h-4 mr-2" />
-                            Settings
+                        <Button variant="outline" size="sm" className="crypto-border hover:crypto-border-hover h-8">
+                            <Settings className="w-4 h-4" />
+                            <span className="hidden md:inline ml-1 text-xs">Settings</span>
                         </Button>
                     </div>
                 </div>
             </div>
 
-            <div className="flex-1 flex overflow-hidden">
+            <div className="flex-1 flex overflow-hidden min-h-0">
                 {/* Chat Area */}
-                <div className="flex-1 flex flex-col min-w-0">
-                    {/* Messages */}
-                    <div className="flex-1 overflow-y-auto p-6 space-y-6">
+                <div className="flex-1 flex flex-col min-w-0 min-h-0">
+                    {/* Messages - Scrollable Area */}
+                    <div className="flex-1 overflow-y-auto p-3 md:p-4 space-y-3 md:space-y-4 min-h-0">
                         {messages.map((message) => (
                             <div
                                 key={message.id}
                                 className={`flex ${message.type === "user" ? "justify-end" : "justify-start"}`}
                             >
-                                <div className={`flex space-x-3 max-w-[85%] ${message.type === "user" ? "flex-row-reverse space-x-reverse" : ""}`}>
+                                <div className={`flex space-x-2 md:space-x-3 max-w-[90%] md:max-w-[85%] ${message.type === "user" ? "flex-row-reverse space-x-reverse" : ""}`}>
                                     <Avatar className="w-9 h-9 flex-shrink-0">
                                         <AvatarImage src={message.type === "user" ? "/placeholder-avatar.jpg" : ""} />
                                         <AvatarFallback className={message.type === "user" ? "bg-primary/20 text-primary" : "bg-secondary text-secondary-foreground"}>
@@ -248,15 +248,15 @@ export function AIChat() {
                         <div ref={messagesEndRef} />
                     </div>
 
-                    {/* Input Area */}
-                    <div className="p-6 border-t border-border/50 glass-effect">
-                        <div className="flex space-x-4">
+                    {/* Input Area - Sticky Bottom - Compact */}
+                    <div className="flex-shrink-0 p-3 md:p-4 border-t border-border/50 glass-effect">
+                        <div className="flex space-x-2 md:space-x-3">
                             <div className="flex-1">
                                 <Textarea
                                     value={input}
                                     onChange={(e) => setInput(e.target.value)}
-                                    placeholder="Ask me anything about coding, debugging, best practices, or IT topics..."
-                                    className="min-h-[60px] resize-none glass-effect-light border-border/50 focus:border-primary/50 focus:ring-primary/20"
+                                    placeholder="Ask me anything about coding, debugging, best practices..."
+                                    className="min-h-[45px] md:min-h-[50px] max-h-[90px] md:max-h-[100px] resize-none glass-effect-light border-border/50 focus:border-primary/50 focus:ring-primary/20 text-sm py-2"
                                     onKeyDown={(e) => {
                                         if (e.key === "Enter" && !e.shiftKey) {
                                             e.preventDefault();
@@ -268,54 +268,53 @@ export function AIChat() {
                             <Button
                                 onClick={handleSendMessage}
                                 disabled={!input.trim() || isLoading}
-                                className="web3-gradient text-white shadow-lg hover:web3-gradient-hover button-glow"
-                                size="lg"
+                                className="web3-gradient text-white shadow-lg hover:web3-gradient-hover button-glow self-end h-[45px] md:h-[50px] px-3"
                             >
-                                <Send className="w-5 h-5" />
+                                <Send className="w-4 h-4" />
                             </Button>
                         </div>
                     </div>
                 </div>
 
-                {/* Quick Prompts Sidebar */}
-                <div className="w-80 border-l border-border/50 glass-effect-light p-6">
-                    <div className="flex items-center space-x-2 mb-6">
-                        <MessageSquare className="w-5 h-5 text-primary" />
-                        <h3 className="text-lg font-semibold text-foreground">Quick Prompts</h3>
+                {/* Quick Prompts Sidebar - Hidden on mobile - Compact */}
+                <div className="hidden lg:block w-72 border-l border-border/50 glass-effect-light p-4 flex-shrink-0 overflow-y-auto">
+                    <div className="flex items-center space-x-2 mb-4">
+                        <MessageSquare className="w-4 h-4 text-primary" />
+                        <h3 className="text-base font-semibold text-foreground">Quick Prompts</h3>
                     </div>
-                    <div className="space-y-3">
+                    <div className="space-y-2">
                         {quickPrompts.map((prompt, index) => (
                             <Button
                                 key={index}
                                 variant="outline"
-                                className="w-full justify-start h-auto p-4 crypto-border hover:crypto-border-hover card-hover"
+                                className="w-full justify-start h-auto p-3 crypto-border hover:crypto-border-hover card-hover"
                                 onClick={() => handleQuickPrompt(prompt.prompt)}
                             >
-                                <div className="flex items-start space-x-3">
-                                    <prompt.icon className={`w-5 h-5 mt-0.5 flex-shrink-0 ${prompt.color}`} />
-                                    <div className="text-left">
-                                        <div className="font-medium text-foreground">{prompt.title}</div>
-                                        <div className="text-sm text-muted-foreground">{prompt.prompt}</div>
+                                <div className="flex items-start space-x-2">
+                                    <prompt.icon className={`w-4 h-4 mt-0.5 flex-shrink-0 ${prompt.color}`} />
+                                    <div className="text-left flex-1 min-w-0">
+                                        <div className="font-medium text-foreground text-sm">{prompt.title}</div>
+                                        <div className="text-xs text-muted-foreground break-words">{prompt.prompt}</div>
                                     </div>
                                 </div>
                             </Button>
                         ))}
                     </div>
 
-                    <div className="mt-8">
-                        <h4 className="text-sm font-medium text-foreground mb-4 flex items-center space-x-2">
-                            <RotateCcw className="w-4 h-4" />
+                    <div className="mt-6">
+                        <h4 className="text-sm font-medium text-foreground mb-3 flex items-center space-x-2">
+                            <RotateCcw className="w-3 h-3" />
                             <span>Recent Conversations</span>
                         </h4>
-                        <div className="space-y-2">
-                            <Button variant="ghost" size="sm" className="w-full justify-start hover:bg-primary/10">
-                                React Performance Optimization
+                        <div className="space-y-1">
+                            <Button variant="ghost" size="sm" className="w-full justify-start hover:bg-primary/10 text-left text-xs h-8">
+                                <span className="truncate">React Performance Optimization</span>
                             </Button>
-                            <Button variant="ghost" size="sm" className="w-full justify-start hover:bg-primary/10">
-                                TypeScript Best Practices
+                            <Button variant="ghost" size="sm" className="w-full justify-start hover:bg-primary/10 text-left text-xs h-8">
+                                <span className="truncate">TypeScript Best Practices</span>
                             </Button>
-                            <Button variant="ghost" size="sm" className="w-full justify-start hover:bg-primary/10">
-                                Next.js Authentication
+                            <Button variant="ghost" size="sm" className="w-full justify-start hover:bg-primary/10 text-left text-xs h-8">
+                                <span className="truncate">Next.js Authentication</span>
                             </Button>
                         </div>
                     </div>
