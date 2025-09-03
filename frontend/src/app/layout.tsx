@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Orbitron, Space_Grotesk } from "next/font/google";
 import "./globals.css";
-import { AppLayout } from "@/components/layout/app-layout";
+import { AppLayout } from "@/components/layouts/app-layout";
 
 const inter = Inter({
     subsets: ["latin"],
