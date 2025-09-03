@@ -70,8 +70,8 @@ a {
         --card-foreground: 0 0% 98%;
         --popover: 240 10% 3.9%;
         --popover-foreground: 0 0% 98%;
-        --primary: 142 76% 36%;
-        --primary-foreground: 355 7% 97%;
+        --primary: 280 75% 45%;
+        --primary-foreground: 0 0% 98%;
         --secondary: 240 3.7% 15.9%;
         --secondary-foreground: 0 0% 98%;
         --muted: 240 3.7% 15.9%;
@@ -82,20 +82,20 @@ a {
         --destructive-foreground: 0 0% 98%;
         --border: 240 3.7% 15.9%;
         --input: 240 3.7% 15.9%;
-        --ring: 142 76% 36%;
-        --chart-1: 220 70% 50%;
-        --chart-2: 160 60% 45%;
-        --chart-3: 30 80% 55%;
-        --chart-4: 280 65% 60%;
+        --ring: 280 75% 45%;
+        --chart-1: 280 70% 50%;
+        --chart-2: 260 60% 45%;
+        --chart-3: 300 80% 55%;
+        --chart-4: 320 65% 60%;
         --chart-5: 340 75% 55%;
         --sidebar-background: 240 5.9% 10%;
         --sidebar-foreground: 240 4.8% 95.9%;
-        --sidebar-primary: 142 76% 36%;
-        --sidebar-primary-foreground: 355 7% 97%;
+        --sidebar-primary: 280 75% 45%;
+        --sidebar-primary-foreground: 0 0% 98%;
         --sidebar-accent: 240 3.7% 15.9%;
         --sidebar-accent-foreground: 240 4.8% 95.9%;
         --sidebar-border: 240 3.7% 15.9%;
-        --sidebar-ring: 142 76% 36%;
+        --sidebar-ring: 280 75% 45%;
     }
 }
 
@@ -114,27 +114,27 @@ a {
 /* Web3/Crypto Modern Theme Styles */
 @layer components {
     .web3-gradient {
-        background: linear-gradient(135deg, hsl(142 76% 36%) 0%, hsl(142 76% 26%) 100%);
+        background: linear-gradient(135deg, hsl(280 75% 45%) 0%, hsl(280 75% 35%) 100%);
     }
 
     .web3-gradient-hover {
-        background: linear-gradient(135deg, hsl(142 76% 40%) 0%, hsl(142 76% 30%) 100%);
+        background: linear-gradient(135deg, hsl(280 75% 50%) 0%, hsl(280 75% 40%) 100%);
     }
 
     .crypto-glow {
-        box-shadow: 0 0 20px hsl(142 76% 36% / 0.3);
+        box-shadow: 0 0 20px hsl(280 75% 45% / 0.3);
     }
 
     .crypto-glow-hover {
-        box-shadow: 0 0 30px hsl(142 76% 36% / 0.5);
+        box-shadow: 0 0 30px hsl(280 75% 45% / 0.5);
     }
 
     .crypto-border {
-        border: 1px solid hsl(142 76% 36% / 0.2);
+        border: 1px solid hsl(280 75% 45% / 0.2);
     }
 
     .crypto-border-hover {
-        border: 1px solid hsl(142 76% 36% / 0.4);
+        border: 1px solid hsl(280 75% 45% / 0.4);
     }
 
     .glass-effect {
@@ -179,16 +179,16 @@ a {
 
     @keyframes modernPulseGlow {
         from {
-            box-shadow: 0 0 10px hsl(142 76% 36% / 0.3);
+            box-shadow: 0 0 10px hsl(280 75% 45% / 0.3);
         }
 
         to {
-            box-shadow: 0 0 25px hsl(142 76% 36% / 0.6);
+            box-shadow: 0 0 25px hsl(280 75% 45% / 0.6);
         }
     }
 
     .neon-text {
-        text-shadow: 0 0 10px hsl(142 76% 36% / 0.5);
+        text-shadow: 0 0 10px hsl(280 75% 45% / 0.5);
     }
 
     .card-hover {
@@ -197,7 +197,7 @@ a {
 
     .card-hover:hover {
         transform: translateY(-2px);
-        box-shadow: 0 10px 25px hsl(142 76% 36% / 0.15);
+        box-shadow: 0 10px 25px hsl(280 75% 45% / 0.15);
     }
 
     .button-glow {
@@ -212,7 +212,7 @@ a {
         left: -100%;
         width: 100%;
         height: 100%;
-        background: linear-gradient(90deg, transparent, hsl(142 76% 36% / 0.2), transparent);
+        background: linear-gradient(90deg, transparent, hsl(280 75% 45% / 0.2), transparent);
         transition: left 0.5s;
     }
 

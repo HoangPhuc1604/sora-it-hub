@@ -136,7 +136,7 @@ export function ConnectWalletModal({ isOpen, onClose, onConnect }: ConnectWallet
                         {/* Security Notice */}
                         <div className="p-4 glass-effect-light border border-border/30 rounded-lg">
                             <div className="flex items-start space-x-3">
-                                <Shield className="w-5 h-5 text-green-400 mt-0.5" />
+                                <Shield className="w-5 h-5 text-primary mt-0.5" />
                                 <div>
                                     <h4 className="font-medium text-foreground">Secure Connection</h4>
                                     <p className="text-sm text-muted-foreground">
@@ -221,8 +221,8 @@ export function ConnectWalletModal({ isOpen, onClose, onConnect }: ConnectWallet
 
                 {connectionStep === "success" && (
                     <div className="space-y-4 text-center">
-                        <div className="w-16 h-16 mx-auto bg-green-500/20 rounded-full flex items-center justify-center">
-                            <Check className="w-8 h-8 text-green-400" />
+                        <div className="w-16 h-16 mx-auto bg-primary/20 rounded-full flex items-center justify-center">
+                            <Check className="w-8 h-8 text-primary" />
                         </div>
                         <div>
                             <h3 className="font-medium text-foreground">Wallet Connected!</h3>

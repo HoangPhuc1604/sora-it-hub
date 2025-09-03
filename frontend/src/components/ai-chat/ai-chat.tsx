@@ -48,7 +48,7 @@ const quickPrompts = [
         title: "Best Practices",
         prompt: "What are the best practices for:",
         icon: FileText,
-        color: "text-green-400",
+        color: "text-primary",
     },
     {
         title: "Architecture",
@@ -189,8 +189,8 @@ export function AIChat() {
                                     <div className={`flex flex-col space-y-2 ${message.type === "user" ? "items-end" : "items-start"}`}>
                                         <div
                                             className={`px-4 py-3 rounded-xl max-w-full ${message.type === "user"
-                                                    ? "web3-gradient text-white shadow-lg"
-                                                    : "glass-effect-light border border-border/50 text-foreground"
+                                                ? "web3-gradient text-white shadow-lg"
+                                                : "glass-effect-light border border-border/50 text-foreground"
                                                 }`}
                                         >
                                             <div className="text-sm whitespace-pre-wrap leading-relaxed">
@@ -209,7 +209,7 @@ export function AIChat() {
                                                     >
                                                         <Copy className="w-3 h-3" />
                                                     </Button>
-                                                    <Button variant="ghost" size="sm" className="h-6 w-6 p-0 hover:bg-green-500/10">
+                                                    <Button variant="ghost" size="sm" className="h-6 w-6 p-0 hover:bg-primary/10">
                                                         <ThumbsUp className="w-3 h-3" />
                                                     </Button>
                                                     <Button variant="ghost" size="sm" className="h-6 w-6 p-0 hover:bg-red-500/10">

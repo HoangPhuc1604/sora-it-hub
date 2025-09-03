@@ -90,11 +90,11 @@ export function Dashboard() {
                                     <div className="text-2xl font-bold text-foreground mb-2">{stat.value}</div>
                                     <div className="flex items-center space-x-1 text-xs mb-2">
                                         {stat.changeType === "positive" ? (
-                                            <ArrowUpRight className="h-3 w-3 text-green-400" />
+                                            <ArrowUpRight className="h-3 w-3 text-primary" />
                                         ) : (
                                             <ArrowDownRight className="h-3 w-3 text-red-400" />
                                         )}
-                                        <span className={stat.changeType === "positive" ? "text-green-400" : "text-red-400"}>
+                                        <span className={stat.changeType === "positive" ? "text-primary" : "text-red-400"}>
                                             {stat.change}
                                         </span>
                                         <span className="text-muted-foreground">from last month</span>

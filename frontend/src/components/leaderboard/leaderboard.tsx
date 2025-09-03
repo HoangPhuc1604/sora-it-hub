@@ -296,11 +296,11 @@ export function Leaderboard() {
                                     {/* Change */}
                                     <div className="flex items-center space-x-1">
                                         {entry.change > 0 ? (
-                                            <TrendingUp className="w-4 h-4 text-green-400" />
+                                            <TrendingUp className="w-4 h-4 text-primary" />
                                         ) : (
                                             <TrendingUp className="w-4 h-4 text-red-400 rotate-180" />
                                         )}
-                                        <span className={`text-sm font-medium ${entry.change > 0 ? "text-green-400" : "text-red-400"
+                                        <span className={`text-sm font-medium ${entry.change > 0 ? "text-primary" : "text-red-400"
                                             }`}>
                                             {entry.change > 0 ? "+" : ""}{entry.change}%
                                         </span>
