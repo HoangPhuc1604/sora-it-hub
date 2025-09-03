@@ -15,6 +15,13 @@ export function AppLayout({ children }: AppLayoutProps) {
 
     // AI Chat page needs special handling for sticky input
     const isAIChatPage = pathname === '/ai-chat';
+    // Landing page doesn't need sidebar and navbar
+    const isLandingPage = pathname === '/';
+
+    // For landing page, render children directly without layout
+    if (isLandingPage) {
+        return <>{children}</>;
+    }
 
     return (
         <div className="flex h-screen bg-background">
