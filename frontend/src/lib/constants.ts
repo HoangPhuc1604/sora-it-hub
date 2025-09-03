@@ -45,11 +45,6 @@ export const QUICK_ACTIONS = [
         icon: "User",
         href: "/profile",
     },
-    {
-        name: "Settings",
-        icon: "Settings",
-        href: "/settings",
-    },
 ] as const;
 
 export const WALLET_OPTIONS = [
@@ -75,30 +70,6 @@ export const WALLET_OPTIONS = [
         description: "Connect using Coinbase extension",
         icon: "🔵",
         popular: true,
-        installed: false,
-    },
-    {
-        id: "trust",
-        name: "Trust Wallet",
-        description: "Connect using Trust Wallet",
-        icon: "🛡️",
-        popular: false,
-        installed: false,
-    },
-    {
-        id: "phantom",
-        name: "Phantom",
-        description: "Connect using Phantom wallet",
-        icon: "👻",
-        popular: false,
-        installed: false,
-    },
-    {
-        id: "ledger",
-        name: "Ledger",
-        description: "Connect using Ledger hardware wallet",
-        icon: "🔒",
-        popular: false,
         installed: false,
     },
 ] as const;

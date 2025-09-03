@@ -12,7 +12,6 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import {
     Wallet,
-    Shield,
     ExternalLink,
     Copy,
     Check,
@@ -51,30 +50,6 @@ const walletOptions: WalletOption[] = [
         description: "Connect using Coinbase extension",
         icon: "🔵",
         popular: true,
-        installed: false,
-    },
-    {
-        id: "trust",
-        name: "Trust Wallet",
-        description: "Connect using Trust Wallet",
-        icon: "🛡️",
-        popular: false,
-        installed: false,
-    },
-    {
-        id: "phantom",
-        name: "Phantom",
-        description: "Connect using Phantom wallet",
-        icon: "👻",
-        popular: false,
-        installed: false,
-    },
-    {
-        id: "ledger",
-        name: "Ledger",
-        description: "Connect using Ledger hardware wallet",
-        icon: "🔒",
-        popular: false,
         installed: false,
     },
 ];
@@ -133,19 +108,6 @@ export function ConnectWalletModal({ isOpen, onClose, onConnect }: ConnectWallet
 
                 {connectionStep === "select" && (
                     <div className="space-y-4">
-                        {/* Security Notice */}
-                        <div className="p-4 glass-effect-light border border-border/30 rounded-lg">
-                            <div className="flex items-start space-x-3">
-                                <Shield className="w-5 h-5 text-primary mt-0.5" />
-                                <div>
-                                    <h4 className="font-medium text-foreground">Secure Connection</h4>
-                                    <p className="text-sm text-muted-foreground">
-                                        Your wallet connection is secure and encrypted. We never store your private keys.
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-
                         {/* Wallet Options */}
                         <div className="space-y-2">
                             <h3 className="font-medium text-foreground">Choose a wallet</h3>

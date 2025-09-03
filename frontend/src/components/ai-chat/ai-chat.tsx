@@ -18,7 +18,6 @@ import {
     Lightbulb,
     Settings,
     RotateCcw,
-    Sparkles,
     MessageSquare,
 } from "lucide-react";
 
@@ -145,13 +144,9 @@ export function AIChat() {
             <div className="glass-effect border-b border-border/50 p-3 md:p-4 flex-shrink-0">
                 <div className="flex items-center justify-between">
                     <div className="flex items-center space-x-3">
-                        <div className="w-8 h-8 md:w-10 md:h-10 rounded-lg web3-gradient flex items-center justify-center crypto-glow">
-                            <Bot className="w-5 h-5 md:w-6 md:h-6 text-white" />
-                        </div>
                         <div>
-                            <h1 className="text-lg md:text-xl font-orbitron font-bold text-foreground flex items-center space-x-2">
+                            <h1 className="text-lg md:text-xl font-orbitron font-bold text-foreground">
                                 <span>AI Assistant</span>
-                                <Sparkles className="w-4 h-4 text-primary" />
                             </h1>
                             <p className="text-xs md:text-sm text-muted-foreground">Your intelligent IT support companion</p>
                         </div>

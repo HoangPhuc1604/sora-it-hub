@@ -1,5 +1,5 @@
-import { Profile } from "@/components/profile/profile";
+import { Settings } from "@/components/settings/settings";
 
 export default function ProfilePage() {
-    return <Profile />;
+    return <Settings />;
 }

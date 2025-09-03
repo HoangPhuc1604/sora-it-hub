@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -11,7 +12,6 @@ import {
     MessageSquare,
     Users,
     Wallet,
-    Settings,
     User,
     X,
     ChevronLeft,
@@ -63,11 +63,6 @@ const quickActions = [
         icon: User,
         href: "/profile",
     },
-    {
-        name: "Settings",
-        icon: Settings,
-        href: "/settings",
-    },
 ];
 
 export function Sidebar({ isOpen, onClose }: SidebarProps) {
@@ -98,9 +93,11 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
                         {!collapsed && (
                             <div className="flex items-center space-x-3">
                                 <div className="relative">
-                                    <img
+                                    <Image
                                         src="/logo.png"
                                         alt="SoraITHub Logo"
+                                        width={32}
+                                        height={32}
                                         className="w-8 h-8 rounded-lg object-contain"
                                     />
                                     <div className="absolute inset-0 rounded-lg crypto-glow opacity-30"></div>
@@ -188,7 +185,6 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
                                     onClick={() => {
                                         if (action.action === "connect-wallet") {
                                             // Handle wallet connection
-                                            console.log("Connect wallet");
                                         }
                                     }}
                                 >

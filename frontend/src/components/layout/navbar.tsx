@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -12,7 +13,6 @@ import {
     Bell,
     Wallet,
     User,
-    Settings,
     LogOut,
     Zap,
     MessageSquare,
@@ -63,9 +63,11 @@ export function Navbar({ onMenuClick }: NavbarProps) {
                         {/* Logo */}
                         <Link href="/" className="flex items-center space-x-3">
                             <div className="relative">
-                                <img
+                                <Image
                                     src="/logo.png"
                                     alt="SoraITHub Logo"
+                                    width={40}
+                                    height={40}
                                     className="w-10 h-10 rounded-lg object-contain"
                                 />
                                 <div className="absolute inset-0 rounded-lg crypto-glow opacity-50"></div>
@@ -161,12 +163,6 @@ export function Navbar({ onMenuClick }: NavbarProps) {
                                         <span>Profile</span>
                                     </Link>
                                 </DropdownMenuItem>
-                                <DropdownMenuItem asChild className="hover:bg-primary/10">
-                                    <Link href="/settings">
-                                        <Settings className="mr-2 h-4 w-4" />
-                                        <span>Settings</span>
-                                    </Link>
-                                </DropdownMenuItem>
                                 <DropdownMenuSeparator className="bg-border/50" />
                                 <DropdownMenuItem className="hover:bg-destructive/10 text-destructive">
                                     <LogOut className="mr-2 h-4 w-4" />
@@ -182,9 +178,8 @@ export function Navbar({ onMenuClick }: NavbarProps) {
             <ConnectWalletModal
                 isOpen={isWalletModalOpen}
                 onClose={() => setIsWalletModalOpen(false)}
-                onConnect={(walletId) => {
+                onConnect={() => {
                     setIsWalletConnected(true);
-                    console.log(`Connected to ${walletId}`);
                 }}
             />
         </header>
