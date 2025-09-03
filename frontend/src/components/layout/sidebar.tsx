@@ -18,7 +18,6 @@ import {
     ChevronRight,
     Zap,
     Trophy,
-    Sparkles,
 } from "lucide-react";
 
 interface SidebarProps {
@@ -50,12 +49,6 @@ const navigation = [
         href: "/leaderboard",
         icon: Trophy,
         badge: null,
-    },
-    {
-        name: "Showcase",
-        href: "/showcase",
-        icon: Sparkles,
-        badge: "NEW",
     },
 ];
 

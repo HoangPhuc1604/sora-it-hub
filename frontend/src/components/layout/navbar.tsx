@@ -19,7 +19,6 @@ import {
     Users,
     LayoutDashboard,
     Trophy,
-    Sparkles,
 } from "lucide-react";
 import {
     DropdownMenu,
@@ -39,7 +38,6 @@ const navigation = [
     { name: "AI Chat", href: "/ai-chat", icon: MessageSquare },
     { name: "Social Feed", href: "/social-feed", icon: Users },
     { name: "Leaderboard", href: "/leaderboard", icon: Trophy },
-    { name: "Showcase", href: "/showcase", icon: Sparkles },
 ];
 
 export function Navbar({ onMenuClick }: NavbarProps) {
