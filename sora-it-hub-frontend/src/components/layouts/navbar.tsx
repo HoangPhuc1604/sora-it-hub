@@ -2,14 +2,12 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Button } from "@/components/common/ui/button";
 import { Badge } from "@/components/common/ui/badge";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/common/ui/avatar";
 import { ConnectWalletModal } from "@/components/features/wallet/connect-wallet-modal";
 import {
-    Menu,
     Bell,
     Wallet,
     User,
@@ -29,8 +27,9 @@ import {
     DropdownMenuTrigger,
 } from "@/components/common/ui/dropdown-menu";
 
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
 interface NavbarProps {
-    onMenuClick: () => void;
+    // No props needed for this component
 }
 
 const navigation = [
@@ -40,42 +39,18 @@ const navigation = [
     { name: "Leaderboard", href: "/leaderboard", icon: Trophy },
 ];
 
-export function Navbar({ onMenuClick }: NavbarProps) {
+export function Navbar({ }: NavbarProps) {
     const pathname = usePathname();
     const [isWalletConnected, setIsWalletConnected] = useState(false);
     const [isWalletModalOpen, setIsWalletModalOpen] = useState(false);
 
     return (
         <header className="glass-effect border-b border-border/50 sticky top-0 z-50">
-            <div className="px-4 sm:px-6 lg:px-8">
-                <div className="flex items-center justify-between h-16">
-                    {/* Left side - Mobile menu and Logo */}
+            <div className="px-4 sm:px-6 lg:px-8 py-4">
+                <div className="flex items-center justify-between h-11">
+                    {/* Left side - Empty space for balance */}
                     <div className="flex items-center space-x-4">
-                        <Button
-                            variant="ghost"
-                            size="sm"
-                            onClick={onMenuClick}
-                            className="lg:hidden hover:bg-primary/10"
-                        >
-                            <Menu className="w-5 h-5" />
-                        </Button>
-
-                        {/* Logo */}
-                        <Link href="/" className="flex items-center space-x-3">
-                            <div className="relative">
-                                <Image
-                                    src="/logo.png"
-                                    alt="SoraITHub Logo"
-                                    width={40}
-                                    height={40}
-                                    className="w-10 h-10 rounded-lg object-contain"
-                                />
-                                <div className="absolute inset-0 rounded-lg crypto-glow opacity-50"></div>
-                            </div>
-                            <span className="font-orbitron font-bold text-xl text-gradient-animated">
-                                SoraITHub
-                            </span>
-                        </Link>
+                        {/* Empty space to balance the layout */}
                     </div>
 
                     {/* Center - Navigation */}
@@ -86,13 +61,13 @@ export function Navbar({ onMenuClick }: NavbarProps) {
                                 <Link key={item.name} href={item.href}>
                                     <Button
                                         variant={isActive ? "default" : "ghost"}
-                                        size="sm"
+                                        size="default"
                                         className={`flex items-center space-x-2 transition-all duration-200 ${isActive
                                             ? "web3-gradient text-white shadow-lg"
                                             : "hover:bg-primary/10 hover:text-primary"
                                             }`}
                                     >
-                                        <item.icon className="w-4 h-4" />
+                                        <item.icon className="w-5 h-5" />
                                         <span className="font-medium">{item.name}</span>
                                     </Button>
                                 </Link>

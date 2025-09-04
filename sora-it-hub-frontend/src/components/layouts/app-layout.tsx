@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import { usePathname } from "next/navigation";
 import { Sidebar } from "./sidebar";
 import { Navbar } from "./navbar";
@@ -10,7 +9,6 @@ interface AppLayoutProps {
 }
 
 export function AppLayout({ children }: AppLayoutProps) {
-    const [sidebarOpen, setSidebarOpen] = useState(false);
     const pathname = usePathname();
 
     // AI Chat page needs special handling for sticky input
@@ -26,12 +24,12 @@ export function AppLayout({ children }: AppLayoutProps) {
     return (
         <div className="flex h-screen bg-background">
             {/* Sidebar */}
-            <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
+            <Sidebar />
 
             {/* Main Content */}
             <div className="flex-1 flex flex-col overflow-hidden">
                 {/* Navbar */}
-                <Navbar onMenuClick={() => setSidebarOpen(true)} />
+                <Navbar />
 
                 {/* Page Content */}
                 <main className={`flex-1 ${isAIChatPage ? 'overflow-hidden' : 'overflow-auto'}`}>
