@@ -34,18 +34,6 @@ export const NAVIGATION_ITEMS = [
     },
 ] as const;
 
-export const QUICK_ACTIONS = [
-    {
-        name: "Connect Wallet",
-        icon: "Wallet",
-        action: "connect-wallet",
-    },
-    {
-        name: "Profile",
-        icon: "User",
-        href: "/profile",
-    },
-] as const;
 
 export const WALLET_OPTIONS = [
     {

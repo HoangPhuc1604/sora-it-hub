@@ -13,49 +13,12 @@ import {
     ThumbsUp,
     ThumbsDown,
     Zap,
-    Code,
-    FileText,
-    Lightbulb,
     Settings,
-    RotateCcw,
-    MessageSquare,
 } from "lucide-react";
+import { ChatHistorySidebar } from "./chat-history-sidebar";
+import { ChatHistory, ChatSession, Message } from "@/lib/types";
+import { MOCK_CHAT_HISTORIES, MOCK_CHAT_SESSIONS } from "@/lib/data/mock-data";
 
-interface Message {
-    id: string;
-    type: "user" | "ai";
-    content: string;
-    timestamp: Date;
-    isCode?: boolean;
-    language?: string;
-}
-
-const quickPrompts = [
-    {
-        title: "Code Review",
-        prompt: "Review this code:",
-        icon: Code,
-        color: "text-blue-400",
-    },
-    {
-        title: "Debug Help",
-        prompt: "Help me debug this error:",
-        icon: Lightbulb,
-        color: "text-yellow-400",
-    },
-    {
-        title: "Best Practices",
-        prompt: "What are the best practices for:",
-        icon: FileText,
-        color: "text-primary",
-    },
-    {
-        title: "Architecture",
-        prompt: "Design a system architecture for:",
-        icon: Settings,
-        color: "text-purple-400",
-    },
-];
 
 const sampleMessages: Message[] = [
     {
@@ -67,6 +30,8 @@ const sampleMessages: Message[] = [
 ];
 
 export function AIChat() {
+    const [chatHistories, setChatHistories] = useState<ChatHistory[]>(MOCK_CHAT_HISTORIES);
+    const [currentChatId, setCurrentChatId] = useState<string>("6"); // Current chat ID
     const [messages, setMessages] = useState<Message[]>(sampleMessages);
     const [input, setInput] = useState("");
     const [isLoading, setIsLoading] = useState(false);
@@ -107,8 +72,62 @@ export function AIChat() {
         }, 1500);
     };
 
-    const handleQuickPrompt = (prompt: string) => {
-        setInput(prompt);
+
+    const handleSelectChat = (chatId: string) => {
+        setCurrentChatId(chatId);
+        // Update chat histories to mark selected as active
+        setChatHistories(prev =>
+            prev.map(chat => ({
+                ...chat,
+                isActive: chat.id === chatId
+            }))
+        );
+
+        // Load messages for selected chat
+        const selectedSession = MOCK_CHAT_SESSIONS.find(session => session.id === chatId);
+        if (selectedSession) {
+            setMessages(selectedSession.messages);
+        }
+    };
+
+    const handleNewChat = () => {
+        const newChatId = Date.now().toString();
+        const newChat: ChatHistory = {
+            id: newChatId,
+            title: "New Chat",
+            lastMessage: "Start a new conversation...",
+            timestamp: new Date(),
+            messageCount: 0,
+            isActive: true,
+        };
+
+        setChatHistories(prev => [
+            newChat,
+            ...prev.map(chat => ({ ...chat, isActive: false }))
+        ]);
+        setCurrentChatId(newChatId);
+        setMessages([]);
+    };
+
+    const handleDeleteChat = (chatId: string) => {
+        setChatHistories(prev => prev.filter(chat => chat.id !== chatId));
+        if (chatId === currentChatId) {
+            // If deleting current chat, switch to first available chat
+            const remainingChats = chatHistories.filter(chat => chat.id !== chatId);
+            if (remainingChats.length > 0) {
+                handleSelectChat(remainingChats[0].id);
+            } else {
+                handleNewChat();
+            }
+        }
+    };
+
+    const handleRenameChat = (chatId: string, newTitle: string) => {
+        setChatHistories(prev =>
+            prev.map(chat =>
+                chat.id === chatId ? { ...chat, title: newTitle } : chat
+            )
+        );
     };
 
     const copyToClipboard = (text: string) => {
@@ -165,7 +184,7 @@ export function AIChat() {
             </div>
 
             <div className="flex-1 flex overflow-hidden min-h-0">
-                {/* Chat Area */}
+                {/* Chat Area - Left */}
                 <div className="flex-1 flex flex-col min-w-0 min-h-0">
                     {/* Messages - Scrollable Area */}
                     <div className="flex-1 overflow-y-auto p-3 md:p-4 space-y-3 md:space-y-4 min-h-0">
@@ -271,49 +290,15 @@ export function AIChat() {
                     </div>
                 </div>
 
-                {/* Quick Prompts Sidebar - Hidden on mobile - Compact */}
-                <div className="hidden lg:block w-72 border-l border-border/50 glass-effect-light p-4 flex-shrink-0 overflow-y-auto">
-                    <div className="flex items-center space-x-2 mb-4">
-                        <MessageSquare className="w-4 h-4 text-primary" />
-                        <h3 className="text-base font-semibold text-foreground">Quick Prompts</h3>
-                    </div>
-                    <div className="space-y-2">
-                        {quickPrompts.map((prompt, index) => (
-                            <Button
-                                key={index}
-                                variant="outline"
-                                className="w-full justify-start h-auto p-3 crypto-border hover:crypto-border-hover card-hover"
-                                onClick={() => handleQuickPrompt(prompt.prompt)}
-                            >
-                                <div className="flex items-start space-x-2">
-                                    <prompt.icon className={`w-4 h-4 mt-0.5 flex-shrink-0 ${prompt.color}`} />
-                                    <div className="text-left flex-1 min-w-0">
-                                        <div className="font-medium text-foreground text-sm">{prompt.title}</div>
-                                        <div className="text-xs text-muted-foreground break-words">{prompt.prompt}</div>
-                                    </div>
-                                </div>
-                            </Button>
-                        ))}
-                    </div>
-
-                    <div className="mt-6">
-                        <h4 className="text-sm font-medium text-foreground mb-3 flex items-center space-x-2">
-                            <RotateCcw className="w-3 h-3" />
-                            <span>Recent Conversations</span>
-                        </h4>
-                        <div className="space-y-1">
-                            <Button variant="ghost" size="sm" className="w-full justify-start hover:bg-primary/10 text-left text-xs h-8">
-                                <span className="truncate">React Performance Optimization</span>
-                            </Button>
-                            <Button variant="ghost" size="sm" className="w-full justify-start hover:bg-primary/10 text-left text-xs h-8">
-                                <span className="truncate">TypeScript Best Practices</span>
-                            </Button>
-                            <Button variant="ghost" size="sm" className="w-full justify-start hover:bg-primary/10 text-left text-xs h-8">
-                                <span className="truncate">Next.js Authentication</span>
-                            </Button>
-                        </div>
-                    </div>
-                </div>
+                {/* Chat History Sidebar - Right */}
+                <ChatHistorySidebar
+                    chatHistories={chatHistories}
+                    currentChatId={currentChatId}
+                    onSelectChat={handleSelectChat}
+                    onNewChat={handleNewChat}
+                    onDeleteChat={handleDeleteChat}
+                    onRenameChat={handleRenameChat}
+                />
             </div>
         </div>
     );

@@ -96,3 +96,20 @@ export interface Activity {
     time: string;
     value: string;
 }
+
+export interface ChatHistory {
+    id: string;
+    title: string;
+    lastMessage: string;
+    timestamp: Date;
+    messageCount: number;
+    isActive: boolean;
+}
+
+export interface ChatSession {
+    id: string;
+    title: string;
+    messages: Message[];
+    createdAt: Date;
+    updatedAt: Date;
+}

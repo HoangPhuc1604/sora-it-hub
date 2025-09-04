@@ -1,6 +1,6 @@
 // Mock data for development and testing
 
-import { User, Post, Message, LeaderboardEntry, StatCard, Activity } from "@/lib/types";
+import { User, Post, Message, LeaderboardEntry, StatCard, Activity, ChatHistory, ChatSession } from "@/lib/types";
 import { Users, MessageSquare, Zap, Trophy } from "lucide-react";
 
 export const MOCK_USER: User = {
@@ -200,5 +200,86 @@ export const MOCK_MESSAGES: Message[] = [
         type: "ai",
         content: "Hello! I'm your AI assistant for IT support. I can help you with coding questions, debugging, best practices, and technical guidance. What would you like to know?",
         timestamp: new Date(Date.now() - 1000 * 60 * 5),
+    },
+];
+
+export const MOCK_CHAT_HISTORIES: ChatHistory[] = [
+    {
+        id: "1",
+        title: "React Performance Optimization",
+        lastMessage: "How can I optimize my React component rendering?",
+        timestamp: new Date(Date.now() - 1000 * 60 * 30),
+        messageCount: 12,
+        isActive: false,
+    },
+    {
+        id: "2",
+        title: "TypeScript Best Practices",
+        lastMessage: "What are the best practices for TypeScript generics?",
+        timestamp: new Date(Date.now() - 1000 * 60 * 60 * 2),
+        messageCount: 8,
+        isActive: false,
+    },
+    {
+        id: "3",
+        title: "Next.js Authentication",
+        lastMessage: "How to implement JWT authentication in Next.js?",
+        timestamp: new Date(Date.now() - 1000 * 60 * 60 * 24),
+        messageCount: 15,
+        isActive: false,
+    },
+    {
+        id: "4",
+        title: "Database Design Patterns",
+        lastMessage: "What are the best database design patterns for microservices?",
+        timestamp: new Date(Date.now() - 1000 * 60 * 60 * 24 * 2),
+        messageCount: 6,
+        isActive: false,
+    },
+    {
+        id: "5",
+        title: "Docker Containerization",
+        lastMessage: "How to optimize Docker images for production?",
+        timestamp: new Date(Date.now() - 1000 * 60 * 60 * 24 * 3),
+        messageCount: 9,
+        isActive: false,
+    },
+    {
+        id: "6",
+        title: "Current Chat",
+        lastMessage: "Hello! I'm your AI assistant for IT support...",
+        timestamp: new Date(Date.now() - 1000 * 60 * 5),
+        messageCount: 1,
+        isActive: true,
+    },
+];
+
+export const MOCK_CHAT_SESSIONS: ChatSession[] = [
+    {
+        id: "1",
+        title: "React Performance Optimization",
+        messages: [
+            {
+                id: "1",
+                type: "user",
+                content: "How can I optimize my React component rendering?",
+                timestamp: new Date(Date.now() - 1000 * 60 * 60 * 2),
+            },
+            {
+                id: "2",
+                type: "ai",
+                content: "There are several ways to optimize React component rendering:\n\n1. **React.memo()** - Prevents re-renders when props haven't changed\n2. **useMemo()** - Memoizes expensive calculations\n3. **useCallback()** - Memoizes functions to prevent child re-renders\n4. **Code splitting** - Load components only when needed\n5. **Virtual scrolling** - For large lists\n\nWould you like me to show examples of any of these techniques?",
+                timestamp: new Date(Date.now() - 1000 * 60 * 60 * 2 + 1000 * 30),
+            },
+        ],
+        createdAt: new Date(Date.now() - 1000 * 60 * 60 * 2),
+        updatedAt: new Date(Date.now() - 1000 * 60 * 30),
+    },
+    {
+        id: "6",
+        title: "Current Chat",
+        messages: MOCK_MESSAGES,
+        createdAt: new Date(Date.now() - 1000 * 60 * 5),
+        updatedAt: new Date(Date.now() - 1000 * 60 * 5),
     },
 ];

@@ -4,14 +4,11 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils/utils";
-import { Button } from "@/components/common/ui/button";
 import { Badge } from "@/components/common/ui/badge";
 import {
     LayoutDashboard,
     MessageSquare,
     Users,
-    Wallet,
-    User,
     Zap,
     Trophy,
 } from "lucide-react";
@@ -48,18 +45,6 @@ const navigation = [
     },
 ];
 
-const quickActions = [
-    {
-        name: "Connect Wallet",
-        icon: Wallet,
-        action: "connect-wallet",
-    },
-    {
-        name: "Profile",
-        icon: User,
-        href: "/profile",
-    },
-];
 
 export function Sidebar({ }: SidebarProps) {
     const pathname = usePathname();
@@ -114,41 +99,6 @@ export function Sidebar({ }: SidebarProps) {
                     })}
                 </nav>
 
-                {/* Quick Actions */}
-                <div className="p-4 border-t border-border/50 space-y-2">
-                    {quickActions.map((action) => {
-                        if (action.href) {
-                            return (
-                                <Link key={action.name} href={action.href}>
-                                    <Button
-                                        variant="outline"
-                                        size="sm"
-                                        className="w-full justify-start crypto-border hover:crypto-border-hover button-glow"
-                                    >
-                                        <action.icon className="w-4 h-4 mr-2" />
-                                        {action.name}
-                                    </Button>
-                                </Link>
-                            );
-                        }
-                        return (
-                            <Button
-                                key={action.name}
-                                variant="outline"
-                                size="sm"
-                                className="w-full justify-start crypto-border hover:crypto-border-hover button-glow"
-                                onClick={() => {
-                                    if (action.action === "connect-wallet") {
-                                        // Handle wallet connection
-                                    }
-                                }}
-                            >
-                                <action.icon className="w-4 h-4 mr-2" />
-                                {action.name}
-                            </Button>
-                        );
-                    })}
-                </div>
 
                 {/* Footer */}
                 <div className="p-4 border-t border-border/50">
