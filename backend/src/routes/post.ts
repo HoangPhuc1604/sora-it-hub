@@ -1,16 +1,19 @@
-import express from 'express';
-import { z } from 'zod';
-import { PostModel } from '../models/Post';
-import { auth as authenticateToken } from '../middleware/auth';
+import express from "express";
+import { z } from "zod";
+import { PostModel } from "../models/Post";
+import { auth as authenticateToken } from "../middleware/auth";
 
 const router = express.Router();
 
 // Validation schemas
 const createPostSchema = z.object({
-  title: z.string().min(1, 'Title is required').max(200, 'Title too long'),
-  content: z.string().min(1, 'Content is required').max(10000, 'Content too long'),
+  title: z.string().min(1, "Title is required").max(200, "Title too long"),
+  content: z
+    .string()
+    .min(1, "Content is required")
+    .max(10000, "Content too long"),
   imageUrl: z.string().url().optional(),
-  tags: z.array(z.string()).max(10, 'Too many tags').default([]),
+  tags: z.array(z.string()).max(10, "Too many tags").default([]),
 });
 
 const updatePostSchema = z.object({
@@ -23,13 +26,13 @@ const updatePostSchema = z.object({
 // @desc    Get all posts
 // @route   GET /api/posts
 // @access  Public
-router.get('/', async (req, res, next) => {
+router.get("/", async (req, res, next) => {
   try {
     const page = parseInt(req.query.page as string) || 1;
     const limit = Math.min(parseInt(req.query.limit as string) || 10, 50);
-    const sortBy = (req.query.sortBy as string) || 'createdAt';
-    const sortOrder = (req.query.sortOrder as string) || 'desc';
-    
+    const sortBy = (req.query.sortBy as string) || "createdAt";
+    const sortOrder = (req.query.sortOrder as string) || "desc";
+
     const posts = await PostModel.findAll({
       page,
       limit,
@@ -54,14 +57,14 @@ router.get('/', async (req, res, next) => {
 // @desc    Create new post
 // @route   POST /api/posts
 // @access  Private
-router.post('/', authenticateToken, async (req, res, next) => {
+router.post("/", authenticateToken, async (req, res, next) => {
   try {
     const validationResult = createPostSchema.safeParse(req.body);
-    
+
     if (!validationResult.success) {
       return res.status(400).json({
         success: false,
-        message: 'Validation failed',
+        message: "Validation failed",
         errors: validationResult.error.errors,
       });
     }
@@ -79,7 +82,7 @@ router.post('/', authenticateToken, async (req, res, next) => {
 
     res.status(201).json({
       success: true,
-      message: 'Post created successfully',
+      message: "Post created successfully",
       data: post,
     });
   } catch (error) {
@@ -90,23 +93,23 @@ router.post('/', authenticateToken, async (req, res, next) => {
 // @desc    Get post by ID
 // @route   GET /api/posts/:id
 // @access  Public
-router.get('/:id', async (req, res, next) => {
+router.get("/:id", async (req, res, next) => {
   try {
     const postId = parseInt(req.params.id);
-    
+
     if (isNaN(postId)) {
       return res.status(400).json({
         success: false,
-        message: 'Invalid post ID',
+        message: "Invalid post ID",
       });
     }
 
     const post = await PostModel.findByIdWithAuthor(postId);
-    
+
     if (!post) {
       return res.status(404).json({
         success: false,
-        message: 'Post not found',
+        message: "Post not found",
       });
     }
 
@@ -125,24 +128,24 @@ router.get('/:id', async (req, res, next) => {
 // @desc    Update post
 // @route   PUT /api/posts/:id
 // @access  Private (author only)
-router.put('/:id', authenticateToken, async (req, res, next) => {
+router.put("/:id", authenticateToken, async (req, res, next) => {
   try {
     const postId = parseInt(req.params.id);
     const userId = (req as any).user.id;
-    
+
     if (isNaN(postId)) {
       return res.status(400).json({
         success: false,
-        message: 'Invalid post ID',
+        message: "Invalid post ID",
       });
     }
 
     const validationResult = updatePostSchema.safeParse(req.body);
-    
+
     if (!validationResult.success) {
       return res.status(400).json({
         success: false,
-        message: 'Validation failed',
+        message: "Validation failed",
         errors: validationResult.error.errors,
       });
     }
@@ -152,14 +155,14 @@ router.put('/:id', authenticateToken, async (req, res, next) => {
     if (!existingPost) {
       return res.status(404).json({
         success: false,
-        message: 'Post not found',
+        message: "Post not found",
       });
     }
 
     if (existingPost.authorId !== userId) {
       return res.status(403).json({
         success: false,
-        message: 'Not authorized to update this post',
+        message: "Not authorized to update this post",
       });
     }
 
@@ -167,7 +170,7 @@ router.put('/:id', authenticateToken, async (req, res, next) => {
 
     res.status(200).json({
       success: true,
-      message: 'Post updated successfully',
+      message: "Post updated successfully",
       data: updatedPost,
     });
   } catch (error) {
@@ -178,15 +181,15 @@ router.put('/:id', authenticateToken, async (req, res, next) => {
 // @desc    Delete post
 // @route   DELETE /api/posts/:id
 // @access  Private (author only)
-router.delete('/:id', authenticateToken, async (req, res, next) => {
+router.delete("/:id", authenticateToken, async (req, res, next) => {
   try {
     const postId = parseInt(req.params.id);
     const userId = (req as any).user.id;
-    
+
     if (isNaN(postId)) {
       return res.status(400).json({
         success: false,
-        message: 'Invalid post ID',
+        message: "Invalid post ID",
       });
     }
 
@@ -195,14 +198,14 @@ router.delete('/:id', authenticateToken, async (req, res, next) => {
     if (!existingPost) {
       return res.status(404).json({
         success: false,
-        message: 'Post not found',
+        message: "Post not found",
       });
     }
 
     if (existingPost.authorId !== userId) {
       return res.status(403).json({
         success: false,
-        message: 'Not authorized to delete this post',
+        message: "Not authorized to delete this post",
       });
     }
 
@@ -210,7 +213,7 @@ router.delete('/:id', authenticateToken, async (req, res, next) => {
 
     res.status(200).json({
       success: true,
-      message: 'Post deleted successfully',
+      message: "Post deleted successfully",
     });
   } catch (error) {
     next(error);
@@ -220,15 +223,15 @@ router.delete('/:id', authenticateToken, async (req, res, next) => {
 // @desc    Like/Unlike post
 // @route   POST /api/posts/:id/like
 // @access  Private
-router.post('/:id/like', authenticateToken, async (req, res, next) => {
+router.post("/:id/like", authenticateToken, async (req, res, next) => {
   try {
     const postId = parseInt(req.params.id);
     const userId = (req as any).user.id;
-    
+
     if (isNaN(postId)) {
       return res.status(400).json({
         success: false,
-        message: 'Invalid post ID',
+        message: "Invalid post ID",
       });
     }
 
@@ -237,7 +240,7 @@ router.post('/:id/like', authenticateToken, async (req, res, next) => {
     if (!post) {
       return res.status(404).json({
         success: false,
-        message: 'Post not found',
+        message: "Post not found",
       });
     }
 
@@ -245,7 +248,7 @@ router.post('/:id/like', authenticateToken, async (req, res, next) => {
 
     res.status(200).json({
       success: true,
-      message: result.liked ? 'Post liked' : 'Post unliked',
+      message: result.liked ? "Post liked" : "Post unliked",
       data: {
         liked: result.liked,
         likeCount: result.likeCount,
@@ -259,15 +262,15 @@ router.post('/:id/like', authenticateToken, async (req, res, next) => {
 // @desc    Remove like from post
 // @route   DELETE /api/posts/:id/like
 // @access  Private
-router.delete('/:id/like', authenticateToken, async (req, res, next) => {
+router.delete("/:id/like", authenticateToken, async (req, res, next) => {
   try {
     const postId = parseInt(req.params.id);
     const userId = (req as any).user.id;
-    
+
     if (isNaN(postId)) {
       return res.status(400).json({
         success: false,
-        message: 'Invalid post ID',
+        message: "Invalid post ID",
       });
     }
 
@@ -275,7 +278,7 @@ router.delete('/:id/like', authenticateToken, async (req, res, next) => {
 
     res.status(200).json({
       success: true,
-      message: 'Like removed',
+      message: "Like removed",
       data: {
         likeCount: result.likeCount,
       },
@@ -288,16 +291,16 @@ router.delete('/:id/like', authenticateToken, async (req, res, next) => {
 // @desc    Get post likes
 // @route   GET /api/posts/:id/likes
 // @access  Public
-router.get('/:id/likes', async (req, res, next) => {
+router.get("/:id/likes", async (req, res, next) => {
   try {
     const postId = parseInt(req.params.id);
     const page = parseInt(req.query.page as string) || 1;
     const limit = Math.min(parseInt(req.query.limit as string) || 20, 50);
-    
+
     if (isNaN(postId)) {
       return res.status(400).json({
         success: false,
-        message: 'Invalid post ID',
+        message: "Invalid post ID",
       });
     }
 
@@ -320,17 +323,17 @@ router.get('/:id/likes', async (req, res, next) => {
 // @desc    Search posts
 // @route   GET /api/posts/search
 // @access  Public
-router.get('/search', async (req, res, next) => {
+router.get("/search", async (req, res, next) => {
   try {
     const query = req.query.q as string;
-    const tags = req.query.tags ? (req.query.tags as string).split(',') : [];
+    const tags = req.query.tags ? (req.query.tags as string).split(",") : [];
     const page = parseInt(req.query.page as string) || 1;
     const limit = Math.min(parseInt(req.query.limit as string) || 10, 50);
 
     if (!query && tags.length === 0) {
       return res.status(400).json({
         success: false,
-        message: 'Search query or tags required',
+        message: "Search query or tags required",
       });
     }
 
@@ -358,16 +361,16 @@ router.get('/search', async (req, res, next) => {
 // @desc    Get posts by user
 // @route   GET /api/posts/user/:userId
 // @access  Public
-router.get('/user/:userId', async (req, res, next) => {
+router.get("/user/:userId", async (req, res, next) => {
   try {
     const userId = parseInt(req.params.userId);
     const page = parseInt(req.query.page as string) || 1;
     const limit = Math.min(parseInt(req.query.limit as string) || 10, 50);
-    
+
     if (isNaN(userId)) {
       return res.status(400).json({
         success: false,
-        message: 'Invalid user ID',
+        message: "Invalid user ID",
       });
     }
 

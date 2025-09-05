@@ -16,7 +16,11 @@ services:
     networks:
       - sora-network
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-soraithub} -d ${POSTGRES_DB:-sora_it_hub}"]
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -U ${POSTGRES_USER:-soraithub} -d ${POSTGRES_DB:-sora_it_hub}",
+        ]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -60,6 +64,12 @@ services:
       JWT_SECRET: ${JWT_SECRET:-your_super_secret_jwt_key_here}
       JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-7d}
       ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-http://localhost:3000,http://localhost:3001}
+      # Blockchain Configuration
+      SEPOLIA_URL: ${SEPOLIA_URL:-https://rpc.sepolia.org}
+      PRIVATE_KEY: ${PRIVATE_KEY}
+      NFT_CONTRACT_ADDRESS: ${NFT_CONTRACT_ADDRESS:-0x72EA5665f91e3d7aAaFFd5Dc2ddbDa709eE25cE4}
+      MARKETPLACE_CONTRACT_ADDRESS: ${MARKETPLACE_CONTRACT_ADDRESS:-0x8F5D5ef61b6320A6f31997549ed75872C3daD617}
+      CHAIN_ID: ${CHAIN_ID:-11155111}
     ports:
       - "3001:3001"
     volumes:

@@ -43,7 +43,17 @@
     },
     {
       "key": "wallet_address",
-      "value": "0x742d35Cc6634C0532925a3b8D698C6f2B8Af2Ad0",
+      "value": "0x6113e1F2Dc4D62123d512CDBb6EC1d83f243c4Cd",
+      "type": "string"
+    },
+    {
+      "key": "token_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "listing_id",
+      "value": "",
       "type": "string"
     }
   ],

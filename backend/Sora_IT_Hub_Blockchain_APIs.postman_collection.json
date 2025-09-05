@@ -1,0 +1,909 @@
+{
+  "info": {
+    "name": "Sora IT Hub - Blockchain APIs (Pure Zora Flow)",
+    "description": "Complete blockchain API collection for Sora IT Hub - Pure Zora.com flow where every post is an NFT. Features one-click publishing, automatic pricing, and immediate trading capabilities.",
+    "version": "2.1.0",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3001",
+      "type": "string"
+    },
+    {
+      "key": "wallet_address",
+      "value": "0x6113e1F2Dc4D62123d512CDBb6EC1d83f243c4Cd",
+      "type": "string"
+    },
+    {
+      "key": "token_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "listing_id",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "🏥 Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/health",
+          "host": ["{{base_url}}"],
+          "path": ["health"]
+        },
+        "description": "Check if the API is running"
+      }
+    },
+    {
+      "name": "🔍 Status & Info",
+      "item": [
+        {
+          "name": "Blockchain Status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/blockchain/status",
+              "host": ["{{base_url}}"],
+              "path": ["api", "blockchain", "status"]
+            },
+            "description": "Check blockchain connection and contract addresses"
+          }
+        },
+        {
+          "name": "Test Route",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/blockchain/test",
+              "host": ["{{base_url}}"],
+              "path": ["api", "blockchain", "test"]
+            },
+            "description": "Simple test route to verify blockchain endpoints"
+          }
+        }
+      ]
+    },
+    {
+      "name": "🎨 One-Click NFT Publishing",
+      "item": [
+        {
+          "name": "Publish as NFT (Zora-like)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    const response = pm.response.json();",
+                  "    pm.collectionVariables.set('token_id', response.data.nft.tokenId);",
+                  "    if (response.data.listing && response.data.listing.listingId) {",
+                  "        pm.collectionVariables.set('listing_id', response.data.listing.listingId);",
+                  "    }",
+                  "    console.log('✅ NFT Published Successfully!');",
+                  "    console.log('📝 Post ID:', response.data.post.id);",
+                  "    console.log('🪙 Token ID:', response.data.nft.tokenId);",
+                  "    console.log('🔗 TX Hash:', response.data.nft.txHash);",
+                  "    console.log('💰 Price:', response.data.nft.price, 'ETH');",
+                  "    console.log('🏪 Auto-listed:', response.data.marketplace.listed);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Advanced React Hooks Tutorial\",\n  \"content\": \"Learn how to create custom React hooks that will make your code more reusable and maintainable. In this comprehensive guide, we'll cover useState, useEffect, useContext, and how to build your own custom hooks. Perfect for intermediate to advanced React developers. This tutorial includes practical examples, best practices, and common pitfalls to avoid when working with custom hooks in React applications.\",\n  \"tags\": [\"React\", \"JavaScript\", \"Hooks\", \"Frontend\", \"Tutorial\"],\n  \"difficulty\": \"Intermediate\",\n  \"estimatedReadTime\": \"15 mins\",\n  \"creator\": \"{{wallet_address}}\",\n  \"price\": \"0.05\",\n  \"autoList\": true\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/blockchain/publish-as-nft",
+              "host": ["{{base_url}}"],
+              "path": ["api", "blockchain", "publish-as-nft"]
+            },
+            "description": "🚀 One-click publish: Create post + Mint NFT + Auto-list on marketplace (like Zora.com)"
+          }
+        },
+        {
+          "name": "Example: Vue.js Components Guide",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    const response = pm.response.json();",
+                  "    console.log('✅ Vue.js NFT Published!');",
+                  "    console.log('🪙 Token ID:', response.data.nft.tokenId);",
+                  "    console.log('🔗 TX Hash:', response.data.nft.txHash);",
+                  "    console.log('💰 Price:', response.data.nft.price, 'ETH');",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Vue.js Component Best Practices\",\n  \"content\": \"Master Vue.js component development with this comprehensive guide. Learn about component composition, props validation, event handling, and state management. Includes real-world examples and performance optimization techniques for building scalable Vue.js applications.\",\n  \"tags\": [\"Vue.js\", \"JavaScript\", \"Components\", \"Frontend\"],\n  \"difficulty\": \"Advanced\",\n  \"estimatedReadTime\": \"20 mins\",\n  \"creator\": \"{{wallet_address}}\",\n  \"price\": \"0.08\",\n  \"autoList\": true\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/blockchain/publish-as-nft",
+              "host": ["{{base_url}}"],
+              "path": ["api", "blockchain", "publish-as-nft"]
+            },
+            "description": "Example: Publishing a Vue.js tutorial as NFT"
+          }
+        },
+        {
+          "name": "Example: Pure Zora Flow (No Price)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    const response = pm.response.json();",
+                  "    pm.collectionVariables.set('token_id', response.data.nft.tokenId);",
+                  "    console.log('🎯 Pure Zora Flow Complete!');",
+                  "    console.log('📝 Post ID:', response.data.post.id);",
+                  "    console.log('🪙 Token ID:', response.data.nft.tokenId);",
+                  "    console.log('💰 Default Price:', response.data.nft.price, 'ETH');",
+                  "    console.log('🔗 TX Hash:', response.data.nft.txHash);",
+                  "    console.log('🏪 Auto-listed:', response.data.marketplace.listed);",
+                  "    console.log('');",
+                  "    console.log('✅ Just like Zora.com - Every post is an NFT!');",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Complete TypeScript Guide for React Developers\",\n  \"content\": \"Master TypeScript in React applications with this comprehensive guide. Learn about type definitions, generics, advanced patterns, and best practices for building type-safe React applications. Includes practical examples and common patterns you'll use in real projects. Perfect for developers who want to level up their React skills with TypeScript.\",\n  \"tags\": [\"TypeScript\", \"React\", \"JavaScript\", \"Frontend\", \"Advanced\"],\n  \"difficulty\": \"Advanced\",\n  \"estimatedReadTime\": \"30 mins\",\n  \"creator\": \"{{wallet_address}}\",\n  \"autoList\": true\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/blockchain/publish-as-nft",
+              "host": ["{{base_url}}"],
+              "path": ["api", "blockchain", "publish-as-nft"]
+            },
+            "description": "🎯 Pure Zora Flow: No price specified → Auto-default to 0.01 ETH → Mint NFT → Ready to trade"
+          }
+        }
+      ]
+    },
+    {
+      "name": "🪙 NFT Management",
+      "item": [
+        {
+          "name": "Mint NFT (Manual)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    const response = pm.response.json();",
+                  "    pm.collectionVariables.set('token_id', response.data.tokenId);",
+                  "    console.log('🪙 NFT Minted - Token ID:', response.data.tokenId);",
+                  "    console.log('🔗 TX Hash:', response.data.txHash);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"postId\": 12345,\n  \"creator\": \"{{wallet_address}}\",\n  \"contentHash\": \"QmTestHash123\",\n  \"price\": \"0.1\",\n  \"metadataURI\": \"https://api.sora-it-hub.com/metadata/test\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/blockchain/mint-nft",
+              "host": ["{{base_url}}"],
+              "path": ["api", "blockchain", "mint-nft"]
+            },
+            "description": "Manual NFT minting for existing posts"
+          }
+        },
+        {
+          "name": "Get NFT Info",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/blockchain/nft/{{token_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "blockchain", "nft", "{{token_id}}"]
+            },
+            "description": "Get basic NFT information (creator, price, likes, comments)"
+          }
+        },
+        {
+          "name": "Get NFT Page Data (Zora-like)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const response = pm.response.json();",
+                  "    const data = response.data;",
+                  "    console.log('📊 NFT Page Data:');",
+                  "    console.log('🪙 Token ID:', data.nft.tokenId);",
+                  "    console.log('👤 Creator:', data.nft.creator);",
+                  "    console.log('💰 Price:', data.nft.price, 'ETH');",
+                  "    console.log('📈 Market Cap:', data.market.marketCap);",
+                  "    console.log('👍 Likes:', data.social.likeCount);",
+                  "    console.log('💬 Comments:', data.social.commentCount);",
+                  "    console.log('🏆 Verified:', data.tech.verified);",
+                  "    console.log('📚 Difficulty:', data.tech.difficulty);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/blockchain/nft/{{token_id}}/page",
+              "host": ["{{base_url}}"],
+              "path": ["api", "blockchain", "nft", "{{token_id}}", "page"]
+            },
+            "description": "🎯 Comprehensive NFT page data with market metrics, trading info, and social features (like Zora.com)"
+          }
+        }
+      ]
+    },
+    {
+      "name": "👍 Social Features",
+      "item": [
+        {
+          "name": "Like NFT Post",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const response = pm.response.json();",
+                  "    console.log('👍 Post Liked!');",
+                  "    console.log('🔗 TX Hash:', response.data.txHash);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userWallet\": \"{{wallet_address}}\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/blockchain/like/{{token_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "blockchain", "like", "{{token_id}}"]
+            },
+            "description": "Like an NFT post on-chain (increases market cap)"
+          }
+        },
+        {
+          "name": "Unlike NFT Post",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userWallet\": \"{{wallet_address}}\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/blockchain/unlike/{{token_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "blockchain", "unlike", "{{token_id}}"]
+            },
+            "description": "Unlike an NFT post on-chain"
+          }
+        },
+        {
+          "name": "Add Comment to NFT",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const response = pm.response.json();",
+                  "    console.log('💬 Comment Added!');",
+                  "    console.log('🔗 TX Hash:', response.data.txHash);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"content\": \"Great tutorial! Really helped me understand custom hooks better. Looking forward to more content like this. The examples are very practical and easy to follow.\",\n  \"userWallet\": \"{{wallet_address}}\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/blockchain/comment/{{token_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "blockchain", "comment", "{{token_id}}"]
+            },
+            "description": "Add comment to NFT post on-chain"
+          }
+        },
+        {
+          "name": "Get NFT Comments",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const response = pm.response.json();",
+                  "    const data = response.data;",
+                  "    console.log('💬 Comments (' + data.comments.length + '):');",
+                  "    data.comments.forEach((comment, index) => {",
+                  "        console.log('  ' + (index + 1) + '. ' + comment);",
+                  "        console.log('     👤 ' + data.commenters[index]);",
+                  "    });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/blockchain/nft/{{token_id}}/comments?offset=0&limit=20",
+              "host": ["{{base_url}}"],
+              "path": ["api", "blockchain", "nft", "{{token_id}}", "comments"],
+              "query": [
+                {
+                  "key": "offset",
+                  "value": "0"
+                },
+                {
+                  "key": "limit",
+                  "value": "20"
+                }
+              ]
+            },
+            "description": "Get comments for an NFT with pagination"
+          }
+        },
+        {
+          "name": "Check Like Status",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const response = pm.response.json();",
+                  "    console.log('👍 Has Liked:', response.data.hasLiked);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/blockchain/nft/{{token_id}}/liked/{{wallet_address}}",
+              "host": ["{{base_url}}"],
+              "path": [
+                "api",
+                "blockchain",
+                "nft",
+                "{{token_id}}",
+                "liked",
+                "{{wallet_address}}"
+              ]
+            },
+            "description": "Check if user has liked an NFT"
+          }
+        }
+      ]
+    },
+    {
+      "name": "🏪 Marketplace",
+      "item": [
+        {
+          "name": "Create Listing",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    const response = pm.response.json();",
+                  "    pm.collectionVariables.set('listing_id', response.data.listingId);",
+                  "    console.log('🏪 Listing Created!');",
+                  "    console.log('📋 Listing ID:', response.data.listingId);",
+                  "    console.log('🔗 TX Hash:', response.data.txHash);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tokenId\": {{token_id}},\n  \"price\": \"0.08\",\n  \"duration\": 0,\n  \"reservePrice\": \"0\",\n  \"isAuction\": false\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/blockchain/marketplace/list",
+              "host": ["{{base_url}}"],
+              "path": ["api", "blockchain", "marketplace", "list"]
+            },
+            "description": "List NFT on marketplace for sale"
+          }
+        },
+        {
+          "name": "Create Auction",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tokenId\": {{token_id}},\n  \"price\": \"0.05\",\n  \"duration\": 86400,\n  \"reservePrice\": \"0.08\",\n  \"isAuction\": true\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/blockchain/marketplace/list",
+              "host": ["{{base_url}}"],
+              "path": ["api", "blockchain", "marketplace", "list"]
+            },
+            "description": "Create auction listing (24 hours duration)"
+          }
+        },
+        {
+          "name": "Buy NFT",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const response = pm.response.json();",
+                  "    console.log('🛒 NFT Purchased!');",
+                  "    console.log('🔗 TX Hash:', response.data.txHash);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"price\": \"0.08\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/blockchain/marketplace/buy/{{listing_id}}",
+              "host": ["{{base_url}}"],
+              "path": [
+                "api",
+                "blockchain",
+                "marketplace",
+                "buy",
+                "{{listing_id}}"
+              ]
+            },
+            "description": "Buy NFT from marketplace"
+          }
+        },
+        {
+          "name": "Get Listing Details",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const response = pm.response.json();",
+                  "    const data = response.data;",
+                  "    console.log('🏪 Listing Details:');",
+                  "    console.log('🪙 Token ID:', data.tokenId);",
+                  "    console.log('👤 Seller:', data.seller);",
+                  "    console.log('💰 Price:', data.price, 'ETH');",
+                  "    console.log('🎯 Is Auction:', data.isAuction);",
+                  "    console.log('✅ Active:', data.isActive);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/blockchain/marketplace/listing/{{listing_id}}",
+              "host": ["{{base_url}}"],
+              "path": [
+                "api",
+                "blockchain",
+                "marketplace",
+                "listing",
+                "{{listing_id}}"
+              ]
+            },
+            "description": "Get marketplace listing information"
+          }
+        }
+      ]
+    },
+    {
+      "name": "💰 Wallet & Utils",
+      "item": [
+        {
+          "name": "Get Wallet Balance",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const response = pm.response.json();",
+                  "    const data = response.data;",
+                  "    console.log('💰 Wallet Balance:');",
+                  "    console.log('📍 Address:', data.address);",
+                  "    console.log('💎 Balance:', data.balance, data.unit);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/blockchain/wallet/{{wallet_address}}/balance",
+              "host": ["{{base_url}}"],
+              "path": [
+                "api",
+                "blockchain",
+                "wallet",
+                "{{wallet_address}}",
+                "balance"
+              ]
+            },
+            "description": "Get wallet ETH balance on Sepolia"
+          }
+        }
+      ]
+    },
+    {
+      "name": "🚀 Quick Examples (Pure Zora Flow)",
+      "item": [
+        {
+          "name": "🎯 Frontend Tutorial (Beginner)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    const response = pm.response.json();",
+                  "    console.log('✅ Frontend Tutorial Published!');",
+                  "    console.log('💰 Price:', response.data.nft.price, 'ETH (Default)');",
+                  "    console.log('🪙 Token ID:', response.data.nft.tokenId);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"CSS Grid Layout Masterclass\",\n  \"content\": \"Learn CSS Grid from scratch with practical examples. Master grid containers, grid items, auto-placement, and responsive layouts. Perfect for beginners who want to create modern web layouts.\",\n  \"tags\": [\"CSS\", \"Frontend\", \"Layout\", \"Web Design\"],\n  \"difficulty\": \"Beginner\",\n  \"estimatedReadTime\": \"12 mins\",\n  \"creator\": \"{{wallet_address}}\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/blockchain/publish-as-nft",
+              "host": ["{{base_url}}"],
+              "path": ["api", "blockchain", "publish-as-nft"]
+            },
+            "description": "Beginner tutorial - No price = 0.01 ETH default"
+          }
+        },
+        {
+          "name": "🎯 Backend Guide (Advanced)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Microservices Architecture with Docker\",\n  \"content\": \"Build scalable microservices using Docker, Kubernetes, and cloud-native patterns. Learn service discovery, load balancing, monitoring, and deployment strategies. Advanced guide for experienced developers.\",\n  \"tags\": [\"Docker\", \"Microservices\", \"Kubernetes\", \"DevOps\"],\n  \"difficulty\": \"Advanced\",\n  \"estimatedReadTime\": \"45 mins\",\n  \"creator\": \"{{wallet_address}}\",\n  \"price\": \"0.15\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/blockchain/publish-as-nft",
+              "host": ["{{base_url}}"],
+              "path": ["api", "blockchain", "publish-as-nft"]
+            },
+            "description": "Advanced tutorial - Premium price 0.15 ETH"
+          }
+        },
+        {
+          "name": "🎯 AI/ML Tutorial (Expert)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Building Production ML Models with Python\",\n  \"content\": \"Complete guide to deploying machine learning models in production. Cover model versioning, A/B testing, monitoring, and scaling. Includes MLOps best practices and real-world case studies.\",\n  \"tags\": [\"Machine Learning\", \"Python\", \"MLOps\", \"AI\"],\n  \"difficulty\": \"Expert\",\n  \"estimatedReadTime\": \"60 mins\",\n  \"creator\": \"{{wallet_address}}\",\n  \"price\": \"0.25\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/blockchain/publish-as-nft",
+              "host": ["{{base_url}}"],
+              "path": ["api", "blockchain", "publish-as-nft"]
+            },
+            "description": "Expert level - Premium price 0.25 ETH"
+          }
+        },
+        {
+          "name": "🎯 Mobile Development (Intermediate)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"React Native Performance Optimization\",\n  \"content\": \"Optimize React Native apps for better performance. Learn about memory management, rendering optimization, native modules, and debugging techniques. Practical tips for production apps.\",\n  \"tags\": [\"React Native\", \"Mobile\", \"Performance\", \"Optimization\"],\n  \"difficulty\": \"Intermediate\",\n  \"estimatedReadTime\": \"25 mins\",\n  \"creator\": \"{{wallet_address}}\",\n  \"price\": \"0.06\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/blockchain/publish-as-nft",
+              "host": ["{{base_url}}"],
+              "path": ["api", "blockchain", "publish-as-nft"]
+            },
+            "description": "Intermediate tutorial - Mid-range price 0.06 ETH"
+          }
+        }
+      ]
+    },
+    {
+      "name": "🧪 Testing Scenarios",
+      "item": [
+        {
+          "name": "Complete Flow Test",
+          "item": [
+            {
+              "name": "1️⃣ Publish Tutorial as NFT",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "if (pm.response.code === 201) {",
+                      "    const response = pm.response.json();",
+                      "    pm.collectionVariables.set('token_id', response.data.nft.tokenId);",
+                      "    console.log('✅ Step 1 Complete: NFT Published');",
+                      "    console.log('🪙 Token ID:', response.data.nft.tokenId);",
+                      "    console.log('Next: Run step 2 to like the post');",
+                      "}"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"title\": \"Complete Node.js API Development Guide\",\n  \"content\": \"Build production-ready APIs with Node.js, Express, and MongoDB. This comprehensive tutorial covers authentication, validation, error handling, testing, and deployment. Includes security best practices and performance optimization techniques.\",\n  \"tags\": [\"Node.js\", \"Express\", \"API\", \"Backend\", \"MongoDB\"],\n  \"difficulty\": \"Advanced\",\n  \"estimatedReadTime\": \"25 mins\",\n  \"creator\": \"{{wallet_address}}\",\n  \"autoList\": true\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/blockchain/publish-as-nft",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "blockchain", "publish-as-nft"]
+                }
+              }
+            },
+            {
+              "name": "2️⃣ Like the NFT",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "if (pm.response.code === 200) {",
+                      "    console.log('✅ Step 2 Complete: Post Liked');",
+                      "    console.log('Next: Run step 3 to add a comment');",
+                      "}"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"userWallet\": \"{{wallet_address}}\"\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/blockchain/like/{{token_id}}",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "blockchain", "like", "{{token_id}}"]
+                }
+              }
+            },
+            {
+              "name": "3️⃣ Add Comment",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "if (pm.response.code === 200) {",
+                      "    console.log('✅ Step 3 Complete: Comment Added');",
+                      "    console.log('Next: Run step 4 to see final NFT page');",
+                      "}"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"content\": \"Excellent comprehensive guide! The security practices section is particularly valuable. This will definitely help junior developers understand production-ready API development.\",\n  \"userWallet\": \"{{wallet_address}}\"\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/blockchain/comment/{{token_id}}",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "blockchain", "comment", "{{token_id}}"]
+                }
+              }
+            },
+            {
+              "name": "4️⃣ View Final NFT Page",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "if (pm.response.code === 200) {",
+                      "    const response = pm.response.json();",
+                      "    const data = response.data;",
+                      "    console.log('🎉 Test Complete! Final NFT State:');",
+                      "    console.log('📈 Market Cap:', data.market.marketCap);",
+                      "    console.log('👍 Likes:', data.social.likeCount);",
+                      "    console.log('💬 Comments:', data.social.commentCount);",
+                      "    console.log('🏆 Verified:', data.tech.verified);",
+                      "    console.log('');",
+                      "    console.log('✅ One-click publish flow working perfectly!');",
+                      "}"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/blockchain/nft/{{token_id}}/page",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "blockchain", "nft", "{{token_id}}", "page"]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
