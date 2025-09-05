@@ -2757,7 +2757,24 @@ class BlockchainService {
     try {
       const signer = this.getSigner();
       const marketplaceWithSigner = this.marketplaceContract.connect(signer);
+      const nftWithSigner = this.nftContract.connect(signer);
 
+      // Step 1: Check if marketplace is already approved for this NFT
+      const marketplaceAddress = await marketplaceWithSigner.getAddress();
+      const approved = await (nftWithSigner as any).getApproved(tokenId);
+
+      // Step 2: Auto-approve marketplace if not already approved
+      if (approved.toLowerCase() !== marketplaceAddress.toLowerCase()) {
+        console.log(`🔐 Auto-approving marketplace for NFT ${tokenId}...`);
+        const approveTx = await (nftWithSigner as any).approve(
+          marketplaceAddress,
+          tokenId
+        );
+        await approveTx.wait();
+        console.log(`✅ Marketplace approved for NFT ${tokenId}`);
+      }
+
+      // Step 3: Create listing
       const priceInWei = ethers.parseEther(price);
       const reservePriceInWei = ethers.parseEther(reservePrice);
 
@@ -2848,6 +2865,34 @@ class BlockchainService {
       };
     } catch (error) {
       console.error("Error getting listing:", error);
+      throw error;
+    }
+  }
+
+  // Auto-approve marketplace for NFT (utility function)
+  async approveMarketplace(tokenId: number): Promise<string | null> {
+    try {
+      const signer = this.getSigner();
+      const nftWithSigner = this.nftContract.connect(signer);
+      const marketplaceAddress = await this.marketplaceContract.getAddress();
+
+      // Check if already approved
+      const approved = await (nftWithSigner as any).getApproved(tokenId);
+
+      if (approved.toLowerCase() !== marketplaceAddress.toLowerCase()) {
+        console.log(`🔐 Auto-approving marketplace for NFT ${tokenId}...`);
+        const approveTx = await (nftWithSigner as any).approve(
+          marketplaceAddress,
+          tokenId
+        );
+        await approveTx.wait();
+        console.log(`✅ Marketplace approved for NFT ${tokenId}`);
+        return approveTx.hash;
+      }
+
+      return null; // Already approved
+    } catch (error) {
+      console.error("Error approving marketplace:", error);
       throw error;
     }
   }

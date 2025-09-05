@@ -149,10 +149,17 @@ router.post("/publish-as-nft", async (req: Request, res: Response) => {
       metadataURI
     );
 
-    // 5. Auto-list on marketplace if requested
+    // 5. Auto-approve and list on marketplace if requested
     let listingResult = null;
+    let approvalTxHash = null;
     if (autoList && mintResult.tokenId) {
       try {
+        // Auto-approve marketplace for this NFT
+        approvalTxHash = await blockchainService.approveMarketplace(
+          mintResult.tokenId
+        );
+
+        // Create listing
         listingResult = await blockchainService.createListing(
           mintResult.tokenId,
           finalPrice,
@@ -190,6 +197,7 @@ router.post("/publish-as-nft", async (req: Request, res: Response) => {
         marketplace: {
           listed: !!listingResult,
           listingId: listingResult?.listingId || null,
+          approvalTxHash: approvalTxHash,
         },
       },
       message: "Post published as NFT successfully",
