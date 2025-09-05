@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
-pragma solidity ^0.8.19;
+// Changed pragma to match the project's standard version
+pragma solidity ^0.8.20;
 
 import "@openzeppelin/contracts/utils/ReentrancyGuard.sol";
 import "@openzeppelin/contracts/utils/Pausable.sol";
@@ -42,18 +43,17 @@ contract SoraMarketplace is
 {
     // NFT contract reference
     address public nftContract;
-
     // Platform fee settings
-    uint256 public platformFeePercentage = 0; // Can be set by owner
-    uint256 public constant MAX_PLATFORM_FEE = 1000; // 10% maximum
+    uint256 public platformFeePercentage = 0;
+    // Can be set by owner
+    uint256 public constant MAX_PLATFORM_FEE = 1000;
+    // 10% maximum
     uint256 public platformFeesCollected;
 
     // Listing counter
     uint256 private _listingIdCounter = 1;
-
     // Offer counter
     uint256 private _offerIdCounter = 1;
-
     // Listing structure
     struct Listing {
         uint256 tokenId;
@@ -83,9 +83,12 @@ contract SoraMarketplace is
     }
 
     // Mappings
-    mapping(uint256 => Listing) public listings; // listingId => Listing
-    mapping(uint256 => Auction) public auctions; // listingId => Auction
-    mapping(uint256 => Offer) public offers; // offerId => Offer
+    mapping(uint256 => Listing) public listings;
+    // listingId => Listing
+    mapping(uint256 => Auction) public auctions;
+    // listingId => Auction
+    mapping(uint256 => Offer) public offers;
+    // offerId => Offer
 
     // Events
     event ListingCreated(
@@ -96,7 +99,6 @@ contract SoraMarketplace is
         uint256 endTime,
         bool isAuction
     );
-
     event AuctionCreated(
         uint256 indexed listingId,
         uint256 indexed tokenId,
@@ -104,7 +106,6 @@ contract SoraMarketplace is
         uint256 startingPrice,
         uint256 duration
     );
-
     event ItemSold(
         uint256 indexed listingId,
         uint256 indexed tokenId,
@@ -112,19 +113,16 @@ contract SoraMarketplace is
         address buyer,
         uint256 price
     );
-
     event BidPlaced(
         uint256 indexed listingId,
         address indexed bidder,
         uint256 amount
     );
-
     event AuctionEnded(
         uint256 indexed listingId,
         address indexed winner,
         uint256 winningBid
     );
-
     event OfferMade(
         uint256 indexed offerId,
         uint256 indexed tokenId,
@@ -132,19 +130,16 @@ contract SoraMarketplace is
         uint256 amount,
         uint256 endTime
     );
-
     event OfferAccepted(
         uint256 indexed offerId,
         uint256 indexed tokenId,
         address indexed buyer,
         uint256 amount
     );
-
     event OfferWithdrawn(uint256 indexed offerId, address indexed buyer);
 
     event ListingCanceled(uint256 indexed listingId);
     event ListingUpdated(uint256 indexed listingId, uint256 newPrice);
-
     constructor() Ownable(msg.sender) {
         // Initialize with default values
     }
@@ -226,7 +221,6 @@ contract SoraMarketplace is
 
         // Update NFT contract listing status
         ISoraITHubNFT(nftContract).updateListingStatus(tokenId, true);
-
         emit ListingCreated(
             listingId,
             tokenId,
@@ -256,7 +250,6 @@ contract SoraMarketplace is
 
         // Mark listing as inactive
         listing.isActive = false;
-
         // Calculate fees
         uint256 platformFee = (price * platformFeePercentage) / 10000;
         uint256 royaltyAmount = 0;
@@ -271,14 +264,11 @@ contract SoraMarketplace is
         }
 
         uint256 sellerAmount = price - platformFee - royaltyAmount;
-
         // Transfer NFT
         IERC721(nftContract).safeTransferFrom(seller, msg.sender, tokenId);
-
         // Update NFT contract
         ISoraITHubNFT(nftContract).updateListingStatus(tokenId, false);
         ISoraITHubNFT(nftContract).updateSaleStatus(tokenId, msg.sender, price);
-
         // Transfer payments
         if (platformFee > 0) {
             platformFeesCollected += platformFee;
@@ -337,13 +327,11 @@ contract SoraMarketplace is
         require(listing.isActive, "Listing not active");
         require(listing.isAuction, "Not an auction");
         require(block.timestamp >= listing.endTime, "Auction still active");
-
         listing.isActive = false;
         auction.isActive = false;
 
         uint256 tokenId = listing.tokenId;
         address seller = listing.seller;
-
         if (auction.highestBidder != address(0)) {
             // Successful auction
             uint256 winningBid = auction.highestBid;
@@ -365,17 +353,14 @@ contract SoraMarketplace is
             }
 
             uint256 sellerAmount = winningBid - platformFee - royaltyAmount;
-
             // Transfer NFT
             IERC721(nftContract).safeTransferFrom(seller, winner, tokenId);
-
             // Update NFT contract
             ISoraITHubNFT(nftContract).updateSaleStatus(
                 tokenId,
                 winner,
                 winningBid
             );
-
             // Transfer payments
             if (platformFee > 0) {
                 platformFeesCollected += platformFee;
@@ -392,7 +377,6 @@ contract SoraMarketplace is
 
         // Update NFT contract listing status
         ISoraITHubNFT(nftContract).updateListingStatus(tokenId, false);
-
         emit AuctionEnded(listingId, auction.highestBidder, auction.highestBid);
     }
 
@@ -409,7 +393,6 @@ contract SoraMarketplace is
             IERC721(nftContract).ownerOf(tokenId) != msg.sender,
             "Cannot make offer on your own NFT"
         );
-
         uint256 offerId = _offerIdCounter;
         _offerIdCounter++;
 
@@ -420,7 +403,6 @@ contract SoraMarketplace is
             endTime: block.timestamp + duration,
             isActive: true
         });
-
         emit OfferMade(
             offerId,
             tokenId,
@@ -438,7 +420,6 @@ contract SoraMarketplace is
         require(offer.isActive, "Offer not active");
         require(block.timestamp < offer.endTime, "Offer has expired");
         require(offerId < _offerIdCounter, "Offer does not exist");
-
         uint256 tokenId = offer.tokenId;
         require(
             IERC721(nftContract).ownerOf(tokenId) == msg.sender,
@@ -449,13 +430,11 @@ contract SoraMarketplace is
                 IERC721(nftContract).getApproved(tokenId) == address(this),
             "Marketplace not approved for this NFT"
         );
-
         address buyer = offer.buyer;
         uint256 amount = offer.amount;
 
         // Mark offer as inactive
         offer.isActive = false;
-
         // Calculate fees
         uint256 platformFee = (amount * platformFeePercentage) / 10000;
         uint256 royaltyAmount = 0;
@@ -470,13 +449,10 @@ contract SoraMarketplace is
         }
 
         uint256 sellerAmount = amount - platformFee - royaltyAmount;
-
         // Transfer NFT
         IERC721(nftContract).safeTransferFrom(msg.sender, buyer, tokenId);
-
         // Update NFT contract
         ISoraITHubNFT(nftContract).updateSaleStatus(tokenId, buyer, amount);
-
         // Transfer payments
         if (platformFee > 0) {
             platformFeesCollected += platformFee;
@@ -489,7 +465,8 @@ contract SoraMarketplace is
         payable(msg.sender).transfer(sellerAmount);
 
         emit OfferAccepted(offerId, tokenId, buyer, amount);
-        emit ItemSold(0, tokenId, msg.sender, buyer, amount); // Use 0 for offer-based sales
+        emit ItemSold(0, tokenId, msg.sender, buyer, amount);
+        // Use 0 for offer-based sales
     }
 
     /**
@@ -502,7 +479,6 @@ contract SoraMarketplace is
         require(offer.isActive, "Offer not active");
         require(offer.buyer == msg.sender, "Not the offer maker");
         require(offerId < _offerIdCounter, "Offer does not exist");
-
         uint256 amount = offer.amount;
         offer.isActive = false;
 
@@ -522,7 +498,6 @@ contract SoraMarketplace is
         require(listing.seller == msg.sender, "Not the seller");
 
         listing.isActive = false;
-
         if (listing.isAuction) {
             Auction storage auction = auctions[listingId];
             auction.isActive = false;
@@ -535,7 +510,6 @@ contract SoraMarketplace is
 
         // Update NFT contract listing status
         ISoraITHubNFT(nftContract).updateListingStatus(listing.tokenId, false);
-
         emit ListingCanceled(listingId);
     }
 
