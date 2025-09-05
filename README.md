@@ -1,52 +1,67 @@
 # SoraITHub
 
-A cutting-edge Web3 platform that combines IT knowledge sharing, AI assistance, and NFT technology to create a comprehensive community for developers and IT professionals.
+A Web3 platform that combines IT knowledge sharing, AI assistance, and NFT technology for developers and IT professionals.
 
 ## Features
 
-- **Dashboard**: Real-time analytics and monitoring statistics
-- **AI Chat Bot**: Intelligent assistant for code explanations and IT support
-- **Social Feed**: NFT-powered social media platform for sharing code, documents, and knowledge
-- **Wallet Integration**: Connect popular crypto wallets for Web3 functionality
-- **NFT Minting**: Automatically mint NFTs when creating posts
-- **Dark Theme**: Modern, futuristic UI with Web3 aesthetics
+- **Dashboard**: Real-time analytics and monitoring
+- **AI Chat Bot**: Intelligent assistant for IT support
+- **Social Feed**: NFT-powered social media platform
+- **Wallet Integration**: Connect crypto wallets for Web3 functionality
+- **NFT Minting**: Mint NFTs when creating posts
+- **Dark Theme**: Modern, futuristic UI
 
 ## Architecture
 
 ### Frontend
-
-- **Framework**: Next.js 14+ with TypeScript
-- **Styling**: Tailwind CSS v3.4.17
-- **UI Components**: Shadcn UI
-- **Theme**: Dark mode with modern Web3 design
+- Next.js 15 with TypeScript
+- Tailwind CSS
+- Radix UI components
 
 ### Backend
-
-- **API Server**: Express.js
-- **Database**: PostgreSQL
-- **SQL Queries**: Raw SQL with pg library
-
-### AI Services
-
-- **AI Backend**: FastAPI
-- **Functionality**: Code assistance and IT knowledge support
+- Express.js API server
+- PostgreSQL database
+- JWT authentication
 
 ### Blockchain
-
-- **Development Framework**: Hardhat
-- **Features**: NFT minting, wallet integration
+- Hardhat development framework
+- NFT contracts and marketplace
 
 ## Project Structure
 
 ```
 sora-it-hub/
-├── frontend/                # Next.js frontend application
-├── backend/                 # Express.js API server
-├── ai/                      # FastAPI AI service
-├── blockchain/              # Hardhat blockchain setup
+├── frontend/                # Next.js frontend
+├── backend/                 # Express.js API
+├── blockchain/              # Hardhat contracts
 └── README.md
+```
+
+## Quick Start
+
+### Backend
+```bash
+cd backend
+npm install
+docker-compose up -d
+npm run dev
+```
+
+### Frontend
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+### Blockchain
+```bash
+cd blockchain
+npm install
+npm run compile
+npm run node
 ```
 
 ## License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+MIT License - see LICENSE file for details

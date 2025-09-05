@@ -12,14 +12,7 @@ const nextConfig: NextConfig = {
                 port: '',
                 pathname: '/**',
             },
-            {
-                protocol: 'https',
-                hostname: 'localhost',
-                port: '',
-                pathname: '/**',
-            },
         ],
-        formats: ['image/webp', 'image/avif'],
     },
     typescript: {
         ignoreBuildErrors: false,
