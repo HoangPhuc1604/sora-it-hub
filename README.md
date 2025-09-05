@@ -14,21 +14,25 @@ A cutting-edge Web3 platform that combines IT knowledge sharing, AI assistance, 
 ## Architecture
 
 ### Frontend
+
 - **Framework**: Next.js 14+ with TypeScript
 - **Styling**: Tailwind CSS v3.4.17
 - **UI Components**: Shadcn UI
 - **Theme**: Dark mode with modern Web3 design
 
 ### Backend
+
 - **API Server**: Express.js
 - **Database**: PostgreSQL
-- **ORM**: Prisma
+- **SQL Queries**: Raw SQL with pg library
 
 ### AI Services
+
 - **AI Backend**: FastAPI
 - **Functionality**: Code assistance and IT knowledge support
 
 ### Blockchain
+
 - **Development Framework**: Hardhat
 - **Features**: NFT minting, wallet integration
 
