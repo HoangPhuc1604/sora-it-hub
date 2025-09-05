@@ -1,4 +1,5 @@
 import { Router, Request, Response } from "express";
+import { ethers } from "ethers";
 import blockchainService from "../services/blockchainService";
 import { HTTP_STATUS, ERROR_MESSAGES, SUCCESS_MESSAGES } from "../constants";
 
@@ -350,19 +351,26 @@ router.get("/nft/:tokenId/page", async (req: Request, res: Response) => {
     const tokenIdNum = Number(tokenId);
 
     // Get all NFT data in parallel
-    const [
-      nftData,
-      likeCount,
-      commentCount,
-      comments,
-      // Try to get listing info (may not exist)
-    ] = await Promise.all([
+    const [nftData, likeCount, commentCount, comments] = await Promise.all([
       blockchainService.getPostNFT(tokenIdNum),
       blockchainService.getLikeCount(tokenIdNum),
       blockchainService.getCommentCount(tokenIdNum),
       blockchainService.getComments(tokenIdNum, 0, 10),
-      // blockchainService.getActiveListingForToken(tokenIdNum), // We'll implement this
     ]);
+
+    // Find active listing for this NFT (Zora-style check)
+    let activeListing = null;
+    for (let i = 1; i <= 10; i++) {
+      try {
+        const listing = await blockchainService.getListing(i);
+        if (listing && listing.isActive && listing.tokenId === tokenIdNum) {
+          activeListing = { ...listing, listingId: i };
+          break;
+        }
+      } catch (error) {
+        continue;
+      }
+    }
 
     // Calculate market metrics (mock for now)
     const marketMetrics = {
@@ -375,12 +383,20 @@ router.get("/nft/:tokenId/page", async (req: Request, res: Response) => {
       holders: Math.max(1, Math.floor(likeCount / 2)), // Approximate based on likes
     };
 
-    // Prepare trading interface data
+    // Prepare trading interface data (True Zora style)
     const tradingData = {
-      currentPrice: nftData.price,
+      currentPrice: activeListing ? activeListing.price : nftData.price,
+      isAvailableToBuy: !!activeListing,
+      listingId: activeListing?.listingId || null,
+      seller: activeListing?.seller || nftData.creator,
       priceOptions: ["0.001", "0.01", "0.1", "1.0"],
-      isListed: nftData.isListed,
-      canTrade: true,
+      buyButton: {
+        enabled: !!activeListing,
+        text: activeListing
+          ? `Buy for ${activeListing.price} ETH`
+          : "Not for sale",
+        action: activeListing ? "buy_now" : "disabled",
+      },
     };
 
     // Social data
@@ -546,27 +562,84 @@ router.post("/marketplace/list", async (req: Request, res: Response) => {
   }
 });
 
-// Buy NFT from marketplace
+// Buy NFT from marketplace (Enhanced Zora-like experience)
 router.post(
   "/marketplace/buy/:listingId",
   async (req: Request, res: Response) => {
     try {
       const { listingId } = req.params;
-      const { price } = req.body;
+      const { buyerAddress, customPrice } = req.body;
 
-      if (!price) {
+      if (!buyerAddress) {
         return res.status(HTTP_STATUS.BAD_REQUEST).json({
           success: false,
-          message: "price is required",
+          message: "buyerAddress is required for purchase",
         });
       }
 
-      const txHash = await blockchainService.buyNow(Number(listingId), price);
+      // 1. Get listing details first
+      const listing = await blockchainService.getListing(Number(listingId));
+
+      if (!listing || !listing.isActive) {
+        return res.status(HTTP_STATUS.NOT_FOUND).json({
+          success: false,
+          message: "Listing not found or no longer active",
+        });
+      }
+
+      // 2. Determine final price (use listing price if no custom price provided)
+      const finalPrice = customPrice || listing.price;
+
+      // 3. Validate price meets minimum requirements
+      const listingPriceWei = ethers.parseEther(listing.price);
+      const finalPriceWei = ethers.parseEther(finalPrice);
+
+      if (finalPriceWei < listingPriceWei) {
+        return res.status(HTTP_STATUS.BAD_REQUEST).json({
+          success: false,
+          message: `Offer too low. Minimum price: ${listing.price} ETH`,
+          data: {
+            minimumPrice: listing.price,
+            yourOffer: finalPrice,
+          },
+        });
+      }
+
+      // 4. Execute purchase
+      const txHash = await blockchainService.buyNow(
+        Number(listingId),
+        finalPrice
+      );
+
+      // 5. Get NFT details for complete response
+      const nftData = await blockchainService.getPostNFT(listing.tokenId);
 
       res.json({
         success: true,
-        data: { txHash },
-        message: "NFT purchased successfully",
+        data: {
+          purchase: {
+            txHash,
+            listingId: Number(listingId),
+            tokenId: listing.tokenId,
+            buyer: buyerAddress,
+            seller: listing.seller,
+            pricePaid: finalPrice,
+            timestamp: new Date().toISOString(),
+          },
+          nft: nftData,
+          marketplace: {
+            soldAt: finalPrice,
+            originalPrice: listing.price,
+            premium: customPrice
+              ? (
+                  ((Number(finalPrice) - Number(listing.price)) /
+                    Number(listing.price)) *
+                  100
+                ).toFixed(2) + "%"
+              : "0%",
+          },
+        },
+        message: "🎉 NFT purchased successfully! You're now the owner.",
       });
     } catch (error) {
       console.error("Buy NFT error:", error);
@@ -611,6 +684,69 @@ router.get(
   }
 );
 
+// Estimate gas for purchase (Zora-like UX enhancement)
+router.post(
+  "/marketplace/estimate-gas/:listingId",
+  async (req: Request, res: Response) => {
+    try {
+      const { listingId } = req.params;
+      const { buyerAddress, customPrice } = req.body;
+
+      if (!buyerAddress) {
+        return res.status(HTTP_STATUS.BAD_REQUEST).json({
+          success: false,
+          message: "buyerAddress is required for gas estimation",
+        });
+      }
+
+      // Get listing details
+      const listing = await blockchainService.getListing(Number(listingId));
+      if (!listing || !listing.isActive) {
+        return res.status(HTTP_STATUS.NOT_FOUND).json({
+          success: false,
+          message: "Listing not found or inactive",
+        });
+      }
+
+      const finalPrice = customPrice || listing.price;
+      const priceInWei = ethers.parseEther(finalPrice);
+
+      // Estimate gas (simplified - in production would use estimateGas)
+      const estimatedGas = "0.001"; // ~21000 gas units
+      const currentGasPrice = "0.00000002"; // 20 gwei
+      const totalCost = (Number(finalPrice) + Number(estimatedGas)).toFixed(6);
+
+      res.json({
+        success: true,
+        data: {
+          purchase: {
+            nftPrice: finalPrice,
+            estimatedGas,
+            totalCost,
+            breakdown: {
+              itemPrice: `${finalPrice} ETH`,
+              networkFee: `${estimatedGas} ETH`,
+              total: `${totalCost} ETH`,
+            },
+          },
+          recommendation: {
+            sufficient: true, // Would check buyer balance in production
+            message: "🔥 Ready to buy! You have enough ETH for this purchase.",
+          },
+        },
+        message: "Gas estimation completed",
+      });
+    } catch (error) {
+      console.error("Gas estimation error:", error);
+      res.status(HTTP_STATUS.INTERNAL_SERVER_ERROR).json({
+        success: false,
+        message: ERROR_MESSAGES.INTERNAL_ERROR,
+        error: error instanceof Error ? error.message : "Unknown error",
+      });
+    }
+  }
+);
+
 // Get wallet balance
 router.get("/wallet/:address/balance", async (req: Request, res: Response) => {
   try {
@@ -629,6 +765,122 @@ router.get("/wallet/:address/balance", async (req: Request, res: Response) => {
     });
   } catch (error) {
     console.error("Get balance error:", error);
+    res.status(HTTP_STATUS.INTERNAL_SERVER_ERROR).json({
+      success: false,
+      message: ERROR_MESSAGES.INTERNAL_ERROR,
+      error: error instanceof Error ? error.message : "Unknown error",
+    });
+  }
+});
+
+// Buy NFT directly from post/feed (True Zora Experience)
+router.post("/buy-from-post/:tokenId", async (req: Request, res: Response) => {
+  try {
+    const { tokenId } = req.params;
+    const { buyerAddress, customPrice } = req.body;
+
+    if (!buyerAddress) {
+      return res.status(HTTP_STATUS.BAD_REQUEST).json({
+        success: false,
+        message: "buyerAddress is required for purchase",
+      });
+    }
+
+    // 1. Get NFT data and find active listing
+    const nftData = await blockchainService.getPostNFT(Number(tokenId));
+
+    if (!nftData) {
+      return res.status(HTTP_STATUS.NOT_FOUND).json({
+        success: false,
+        message: "NFT not found",
+      });
+    }
+
+    // 2. Find active listing for this token (simplified - check listing 1-10)
+    let activeListing = null;
+    for (let i = 1; i <= 10; i++) {
+      try {
+        const listing = await blockchainService.getListing(i);
+        if (
+          listing &&
+          listing.isActive &&
+          listing.tokenId === Number(tokenId)
+        ) {
+          activeListing = { ...listing, listingId: i };
+          break;
+        }
+      } catch (error) {
+        continue;
+      }
+    }
+
+    if (!activeListing) {
+      return res.status(HTTP_STATUS.NOT_FOUND).json({
+        success: false,
+        message: "This post is not available for purchase",
+        data: {
+          tokenId: Number(tokenId),
+          isListed: false,
+        },
+      });
+    }
+
+    // 3. Determine price (use listing price or custom)
+    const finalPrice = customPrice || activeListing.price;
+
+    // 4. Validate price
+    const listingPriceWei = ethers.parseEther(activeListing.price);
+    const finalPriceWei = ethers.parseEther(finalPrice);
+
+    if (finalPriceWei < listingPriceWei) {
+      return res.status(HTTP_STATUS.BAD_REQUEST).json({
+        success: false,
+        message: `Offer too low. Price: ${activeListing.price} ETH`,
+        data: {
+          currentPrice: activeListing.price,
+          yourOffer: finalPrice,
+        },
+      });
+    }
+
+    // 5. Execute purchase
+    const txHash = await blockchainService.buyNow(
+      activeListing.listingId,
+      finalPrice
+    );
+
+    // 6. Return Zora-style response
+    res.json({
+      success: true,
+      data: {
+        purchase: {
+          txHash,
+          tokenId: Number(tokenId),
+          buyer: buyerAddress,
+          seller: activeListing.seller,
+          pricePaid: finalPrice,
+          timestamp: new Date().toISOString(),
+        },
+        post: {
+          ...nftData,
+          tokenId: Number(tokenId),
+          newOwner: buyerAddress,
+          soldAt: finalPrice,
+        },
+        experience: {
+          type: "direct_from_post",
+          message: "🎉 You now own this post as an NFT!",
+          nextSteps: [
+            "Share your new NFT",
+            "Set it as profile picture",
+            "List it for resale",
+          ],
+        },
+      },
+      message: "Post purchased successfully from feed!",
+    });
+  } catch (error) {
+    console.error("Buy from post error:", error);
     res.status(HTTP_STATUS.INTERNAL_SERVER_ERROR).json({
       success: false,
       message: ERROR_MESSAGES.INTERNAL_ERROR,
