@@ -1,0 +1,19 @@
+--prefer-binary
+--extra-index-url https://download.pytorch.org/whl/cu118
+torch==2.1.2
+numpy==1.26.4
+requests>=2.31.0
+psutil>=5.9.0
+accelerate==0.26.0
+safetensors==0.4.2
+omegaconf==2.2.3
+transformers>=4.41.0
+huggingface_hub==0.23.0
+huggingface_hub[hf_xet]
+bitsandbytes
+optimum>=1.13.0
+tokenizers>=0.14.0
+
+# pip freeze | % { $_.split('==')[0] } | % { pip uninstall -y $_ } 
+
+# pip install --prefer-binary --extra-index-url https://download.pytorch.org/whl/cu118 torch==2.1.2 numpy==1.26.4 requests>=2.31.0 psutil>=5.9.0 accelerate==0.26.0 safetensors==0.4.2 omegaconf==2.2.3 transformers==4.41.0 "huggingface_hub[hf_xet]" bitsandbytes "optimum>=1.13.0" tokenizers>=0.14.0

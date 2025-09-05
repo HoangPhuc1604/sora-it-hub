@@ -1,0 +1,160 @@
+# ========================
+# OS & IDE
+# ========================
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE / Editor
+.vscode/
+.idea/
+*.iml
+
+# ========================
+# Python
+# ========================
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual envs
+.env
+.venv
+env/
+venv/
+
+# Distribution / Packaging
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Jupyter / Colab
+.ipynb_checkpoints
+*.ipynb_convert/
+
+# Unit test / Coverage
+.coverage
+coverage/
+htmlcov/
+.tox/
+.nox/
+.pytest_cache/
+.pyre/
+.mypy_cache/
+
+# Logs & Debug
+*.log
+logs/
+debug.log
+
+# ========================
+# AI / ML
+# ========================
+# Large model checkpoints
+*.ckpt
+*.pt
+*.pth
+*.bin
+*.h5
+*.onnx
+*.tflite
+
+# HuggingFace / diffusers cache
+huggingface/
+hf_cache/
+cache/
+transformers_cache/
+diffusers_cache/
+datasets/
+wandb/
+model_cache/
+
+# Gradio temp
+gradio/
+gradio_tmp/
+
+# ========================
+# Node.js (backend / frontend)
+# ========================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+package-lock.json
+yarn.lock
+.pnpm-lock.yaml
+
+# Build output
+dist/
+build/
+.next/
+.nuxt/
+out/
+.cache/
+
+# ========================
+# Docker
+# ========================
+**/.docker/
+docker-compose.override.yml
+.dockerignore
+
+# ========================
+# Env & Secrets
+# ========================
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+secrets.json
+*.key
+*.pem
+*.crt
+
+# ========================
+# Databases
+# ========================
+*.sqlite3
+*.db
+*.sql
+*.rdb
+
+# ========================
+# Misc
+# ========================
+tmp/
+temp/
+*.tmp
+*.swp
+*.swo
+*.bak
+*.old
+*.orig
+*.rej
+
+# ========================
+# Custom cache dirs
+# ========================
+__cache__/
+.cache/
+*.cache
