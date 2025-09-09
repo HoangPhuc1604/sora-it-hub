@@ -1,0 +1,16 @@
+{
+  "ExpandedNodes": [
+    "",
+    "\\ai",
+    "\\blockchain",
+    "\\frontend",
+    "\\frontend\\.next",
+    "\\frontend\\.next\\types",
+    "\\frontend\\public",
+    "\\tests",
+    "\\tests\\image_model_cache",
+    "\\tests\\image_model_cache\\.locks"
+  ],
+  "SelectedNode": "\\tests\\chat_engine.py",
+  "PreviewInSolutionExplorer": false
+}

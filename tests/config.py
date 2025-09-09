@@ -1,4 +1,4 @@
-import torch
+﻿import torch
 import os
 
 class Config:
@@ -28,6 +28,31 @@ class Config:
     MAX_MEMORY_GB = None
     USE_CACHE = True
     
+    # Thêm cấu hình cho model xử lý ảnh
+    IMAGE_MODEL_NAME = "microsoft/git-base-coco"
+    IMAGE_MODEL_CACHE_DIR = "./image_model_cache"
+    IMAGE_COLLECTIONS = [
+        "microsoft/git-base-coco",
+        "microsoft/git-large-coco",
+        "nlpconnect/vit-gpt2-image-captioning",
+        "Salesforce/blip-image-captioning-base",
+        "Salesforce/blip-image-captioning-large",
+        "microsoft/trocr-base-handwritten",
+        "microsoft/trocr-large-handwritten",
+        "microsoft/trocr-base-printed",
+        "microsoft/trocr-large-printed",
+        "naver-clova-ix/donut-base",
+        "microsoft/beit-base-patch16-224-pt22k-ft22k",
+        "openai/clip-vit-base-patch32",
+        "google/vit-base-patch16-224",
+        "facebook/detr-resnet-50"
+    ]
+    
+    # Thêm cấu hình cho model xử lý tài liệu
+    DOC_MODEL_NAME = "bert-base-uncased"
+    DOC_MODEL_CACHE_DIR = "./doc_model_cache"
+    SUPPORTED_DOC_FORMATS = ['.pdf', '.doc', '.docx', '.txt', '.rtf']
+    
     @classmethod
     def setup_environment(cls):
         if cls.DISABLE_FLASH_ATTENTION:
@@ -36,7 +61,6 @@ class Config:
         if cls.DEVICE == "cuda":
             torch.backends.cudnn.benchmark = True
             torch.backends.cuda.matmul.allow_tf32 = True
-            # Kích hoạt SDPA kernel
             torch.backends.cuda.enable_flash_sdp(True)
             
     @classmethod
@@ -68,4 +92,7 @@ class Config:
         print(f"FP16: {cls.USE_FP16}")
         print(f"Streaming: {cls.ENABLE_STREAMING}")
         print(f"Max tokens: {cls.MAX_NEW_TOKENS}")
+        print(f"Image Model: {cls.IMAGE_MODEL_NAME}")
+        print(f"Document Model: {cls.DOC_MODEL_NAME}")
+        print(f"Available Image Models: {len(cls.IMAGE_COLLECTIONS)}")
         print("==============================")

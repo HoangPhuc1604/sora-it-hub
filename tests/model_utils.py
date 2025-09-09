@@ -1,4 +1,4 @@
-from transformers import AutoTokenizer, AutoModelForCausalLM, TextIteratorStreamer
+﻿from transformers import AutoTokenizer, AutoModelForCausalLM, TextIteratorStreamer
 import torch
 import gc
 from typing import Tuple, Optional
@@ -69,7 +69,6 @@ class ModelManager:
             if Config.TORCH_COMPILE and hasattr(torch, 'compile'):
                 print("🚀 Compiling model với torch.compile...")
                 self.model = torch.compile(self.model, mode="reduce-overhead")
-            # Bỏ qua BetterTransformer vì transformers>=4.36 đã hỗ trợ SDPA
             print("⚡ Using native scaled_dot_product_attention from PyTorch.")
         except Exception as e:
             print(f"⚠️ Warning: Không thể áp dụng một số tối ưu hóa: {e}")
@@ -78,7 +77,7 @@ class ModelManager:
         gc.collect()
         if torch.cuda.is_available():
             torch.cuda.empty_cache()
-            print("� Marques Cleaned up GPU memory")
+            print("🧹 Cleaned up GPU memory")
     
     def _print_memory_usage(self):
         if torch.cuda.is_available():
